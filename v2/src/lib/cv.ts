@@ -148,6 +148,8 @@ export const cvVariants: CvVariant[] = [
       "aura-grove-island-duty-manager",
       "askeaton-duty-manager",
     ],
+    // Front-line service CV only — leave the QA reviewer role to the General CV.
+    experienceExcludeSlugs: ["nstep-student-qa-reviewer"],
     certCategories: ["language"],
     certIncludeSlugs: ["customer-service-payments", "cms-introductory-sommelier"],
     showProjects: false,

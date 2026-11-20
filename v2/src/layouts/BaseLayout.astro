@@ -55,7 +55,7 @@ const personLd = {
   description:
     "Junior Software Engineer at VMotion IT Solutions. BSc Computer Science (University of Limerick, 2026), studying MSc AI & Machine Learning. Also a sommelier, lifeguard and Bulgarian–English interpreter.",
   address: { "@type": "PostalAddress", addressLocality: "Limerick", addressCountry: "IE" },
-  jobTitle: ["Junior Software Engineer", "Duty Manager", "ICT Tutor", "Student Professional"],
+  jobTitle: ["Junior Software Engineer", "Duty Manager", "ICT Tutor", "Student Professional", "Student Quality Assurance Reviewer"],
   worksFor: [
     { "@type": "Organization", name: "VMotion IT Solutions", url: "https://vmotionitsolutions.com" },
     { "@type": "Organization", name: "Aura Holohan Group", url: "https://www.auraleisure.ie/" },
@@ -69,6 +69,11 @@ const personLd = {
     { "@type": "Organization", name: "translation.ie", url: "https://translation.ie/" },
     { "@type": "Organization", name: "UL Student Life", url: "https://www.ulstudentlife.ie" },
   ],
+  memberOf: {
+    "@type": "Organization",
+    name: "National Student Engagement Programme (NStEP)",
+    url: "https://studentengagement.ie/",
+  },
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "University of Limerick",
@@ -81,6 +86,7 @@ const personLd = {
     "Wine service and sommelier practice",
     "Lifeguarding and aquatics management",
     "Bulgarian–English interpretation",
+    "Quality assurance in higher education",
   ],
   sameAs: [SITE.linkedin.url, SITE.github.url],
   knowsLanguage: ["en", "bg"],
