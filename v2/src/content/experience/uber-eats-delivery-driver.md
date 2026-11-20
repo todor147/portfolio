@@ -10,4 +10,8 @@ summary: Timely and safe food delivery across Limerick.
 icon: uber eats.png
 ---
 
-Responsible for the timely and safe delivery of food and beverage items to customers in Limerick. Prioritised customer satisfaction by upholding high service standards and effectively managing delivery logistics to enhance the overall customer experience.
+Delivered food and beverage orders to customers in Limerick as a freelance Uber Eats driver.
+
+- Kept deliveries timely and safe
+- Managed delivery logistics effectively to improve the customer experience
+- Upheld high service standards, with customer satisfaction first

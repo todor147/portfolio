@@ -10,4 +10,8 @@ summary: Cypress automation, environment health checks and Azure DevOps CI/CD wi
 icon: amcs.jpg
 ---
 
-Automated test cases using Cypress within the Central Automation Team at AMCS. Enhanced the environment health-check process for more efficient deployments. Supported seamless CI/CD deployment with Azure DevOps for reliable software delivery.
+Software Development intern in AMCS Group's Central Automation Team in Limerick, on a UL cooperative education placement and the first of three stints with AMCS.
+
+- Automated test cases with Cypress
+- Improved the environment health-check process for more efficient deployments
+- Supported CI/CD deployments on Azure DevOps for reliable software delivery

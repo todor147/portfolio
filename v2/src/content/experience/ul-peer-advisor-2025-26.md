@@ -8,8 +8,8 @@ location: Limerick, Ireland
 category: education
 start: "2025-09"
 end: "2026-05"
-summary: Front-line service at the Glucksman Library — inquiries, tours and the Every Seat Counts programme.
+summary: Front-line service at the Glucksman Library — enquiries, tours and the Every Seat Counts programme.
 icon: ul.png
 ---
 
-Provided top-notch service to library users by answering inquiries, conducting tours, and supporting the Every Seat Counts programme. Strong communication and comprehensive knowledge of library resources used to create a positive and supportive environment for all visitors.
+Provided front-line library service by answering student enquiries, conducting library tours and supporting the Every Seat Counts programme. Built strong communication skills and deep knowledge of library resources and UL student support services through sustained engagement with the student community.

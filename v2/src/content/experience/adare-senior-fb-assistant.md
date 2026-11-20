@@ -10,4 +10,8 @@ summary: Delivering exceptional dining experiences for premium and VIP guests at
 icon: adare manor.png
 ---
 
-Pivotal role at The Carriage House delivering exceptional dining experiences for premium and VIP guests. Coordinated dish placements, assisted chefs in food preparations, and engaged with guests to provide menu insights and upsell food offerings.
+Worked as Senior Food and Beverage Assistant at The Carriage House at Adare Manor, delivering exceptional dining experiences for premium and VIP guests.
+
+- Coordinated dish placements
+- Assisted the chefs with food preparation
+- Gave guests insight into the menu and upsold food offerings

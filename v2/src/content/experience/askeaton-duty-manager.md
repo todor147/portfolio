@@ -13,4 +13,7 @@ icon: Swim-Ireland.png
 featured: true
 ---
 
-Oversaw the day-to-day running of Askeaton Pool & Leisure, supporting staff across shifts, upholding safety standards, and ensuring pool sessions ran smoothly. Acted as the responsible person on site, coordinating between lifeguards, swim teachers and administration to keep operations on schedule and compliant.
+Oversaw day-to-day operations at Askeaton Pool & Leisure — coordinating lifeguards, swim teachers and administration across shifts and pool sessions. Acted as the responsible person on site, upholding safety standards, managing scheduling and resolving operational issues as they arose.
+
+- First management role in an aquatic facility, building directly on three years of lifeguarding and teaching
+- Led to the Duty Manager role at the Aura Holohan Group's Grove Island leisure centre

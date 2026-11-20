@@ -12,4 +12,8 @@ icon: vmotion.svg
 featured: true
 ---
 
-Joined VMotion IT Solutions, an Atlassian Gold Solution Partner based in Limerick's National Technology Park, as a Junior Software Engineer following graduation from the BSc in Computer Systems. Working alongside the MSc in Artificial Intelligence and Machine Learning, studied flexibly around the role.
+Junior Software Engineer at VMotion IT Solutions, an Atlassian Gold Solution Partner based in Limerick's National Technology Park, building software across the Atlassian ecosystem for clients in Ireland and the UK.
+
+- Joined after graduating with a BSc in Computer Systems (2:1 Honours) from the University of Limerick
+- Working day to day with Jira and Confluence, using AI pair programming as part of writing production code
+- Studying the MSc in Artificial Intelligence & Machine Learning at UL flexibly around the role

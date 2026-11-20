@@ -12,4 +12,8 @@ icon: aura.png
 featured: true
 ---
 
-Moved to a part-time Duty Manager role with the Aura Holohan Group at their Grove Island leisure centre in Limerick, overseeing pool operations, staff across shifts and safety standards. Continues the responsibilities built up as Duty Manager at Askeaton Pool & Leisure, now alongside the Junior Software Engineer role at VMotion IT Solutions.
+Part-time Duty Manager at the Aura Holohan Group's Grove Island leisure centre in Limerick, running pool operations, staff across shifts and safety standards as the responsible person on site, alongside the Junior Software Engineer role at VMotion IT Solutions.
+
+- Builds on the Duty Manager role at Askeaton Pool & Leisure and three years of lifeguarding and swim teaching
+- Covers swim lessons when needed as a Swim Ireland Level 2 Teacher
+- Holds RLSS Pool Lifeguarding, PHECC Cardiac First Response – Advanced and the STA Level 3 Award in Pool Plant Operations

@@ -12,4 +12,7 @@ summary: Peer-Supported Learning Group tutor for first-year Computer Science stu
 icon: ul.png
 ---
 
-Helped first-year Computer Science students solidify their understanding of course material. Created interactive slides, developed questions and actively engaged with students during sessions to ensure their success.
+Tutored first-year Computer Science students in Peer-Supported Learning Group (PSLG) sessions at the University of Limerick, helping them consolidate their understanding of course material.
+
+- Created interactive slides and developed questions for the sessions
+- Engaged actively with students during sessions to support their progress

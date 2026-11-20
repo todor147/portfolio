@@ -10,6 +10,8 @@ summary: Front-line operations support for the Student Centre, scheduled around 
 icon: ul.png
 ---
 
-Offered the Student Centre Operations Assistant role with UL Student Life following interview. Completed induction and training on 1 September 2026, with an official start date of 7 September 2026 — actual shifts scheduled around university course timetables.
+Front-line operations support for the UL Student Centre, run by UL Student Life (the University of Limerick students' union), with shifts scheduled around the MSc timetable.
 
-Supports the day-to-day running of the Student Centre, part of the same front-line, student-facing thread as the Hub Staff and Orientation Guide roles from previous years.
+- Joined after interview; completed induction and training on 1 September 2026, with an official start date of 7 September 2026
+- Supports the day-to-day running of the Student Centre and its student-facing services
+- Continues the student-facing thread of earlier UL roles as Hub Staff, Orientation Guide and Creative Crew

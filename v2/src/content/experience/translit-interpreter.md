@@ -10,4 +10,8 @@ summary: Bulgarian–English interpretation across medical and social-service se
 icon: translit.jpg
 ---
 
-Accurate and empathetic interpretation between Bulgarian and English speakers. Navigated complex processes in medical and social-service settings, ensuring effective communication and understanding. Strong commitment to confidentiality and professionalism — bridging language gaps and facilitating meaningful interactions for clients.
+Bulgarian–English interpreter with TRANSLIT, working remotely and on-site in medical and social-service settings.
+
+- Interprets accurately and empathetically between Bulgarian and English speakers
+- Navigates complex processes in medical and social-service settings, ensuring effective communication and understanding
+- Maintains a strong commitment to confidentiality and professionalism, bridging language gaps and facilitating meaningful interactions for clients

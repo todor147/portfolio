@@ -10,4 +10,8 @@ summary: Agency service work across upscale venues — Limerick Racecourse, Adar
 icon: wrkwrk.png
 ---
 
-Worked across various upscale establishments in Munster, including Limerick Racecourse and Adare Manor. Provided top-notch service at events like the Irish Hotels Federation Annual Conference, delivering exceptional dining experiences. Responsibilities included assisting in the Food & Beverage department and maintaining a high standard of service in a fast-paced environment.
+Worked as an agency waiter with WrkWrk at upscale venues across Munster, including Limerick Racecourse and Adare Manor.
+
+- Served guests at events such as the Irish Hotels Federation Annual Conference
+- Assisted in the Food & Beverage department
+- Kept service standards high in a fast-paced environment

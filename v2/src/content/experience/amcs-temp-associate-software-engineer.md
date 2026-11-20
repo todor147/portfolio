@@ -12,4 +12,9 @@ icon: amcs.jpg
 featured: true
 ---
 
-Assisted the release manager in merging branches across multiple feature teams, coordinating cut-overs and helping ensure the AMCS Platform shipped on cadence. Built on previous QA-automation work with Cypress and Fiddler from two prior internship cycles with AMCS, including the Central Automation Team.
+Assisted the release manager in coordinating branch merges across multiple feature teams, managing cut-overs and helping the AMCS Platform ship on cadence.
+
+- Supported end-to-end release cycles on a large enterprise waste-management platform used across Europe and North America
+- Coordinated between development teams during merges, flagging conflicts and tracking branch readiness
+- Third stint with AMCS, building on two earlier placements — familiar with the codebase, CI/CD pipelines on Azure DevOps and the team's release processes
+- Brought earlier Central Automation Team experience with Cypress and Fiddler to testing and validation during release windows

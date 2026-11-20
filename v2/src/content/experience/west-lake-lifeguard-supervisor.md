@@ -11,4 +11,8 @@ summary: Supervised lifeguards, ran emergency-response training and managed dock
 icon: WLAP.jpg
 ---
 
-Enhanced safety and operational excellence through effective supervision and training initiatives. Assigned lifeguard positions and managed dock activities to streamline operations and improve visitor safety. Led emergency-response training that lifted team preparedness in critical situations. Fostered a culture of communication and support that boosted customer-satisfaction ratings.
+Supervised the lifeguard team at West Lake Aqua Park in Killaloe, covering lifeguard positioning, dock operations and emergency-response training.
+
+- Assigned lifeguard positions and managed dock activities to streamline operations and improve visitor safety
+- Led emergency-response training to improve the team's preparedness for critical situations
+- Fostered a culture of communication and support, which helped lift customer-satisfaction ratings

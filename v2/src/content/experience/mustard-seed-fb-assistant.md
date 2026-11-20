@@ -11,4 +11,7 @@ summary: First hospitality role — service delivery at an acclaimed country-hou
 icon: mustard seed.jpg
 ---
 
-Managed client orders, table settings and overall service delivery. Effectively communicated client needs to the kitchen staff, resulting in a seamless dining experience for patrons in an acclaimed restaurant setting.
+First hospitality role, as Food and Beverage Assistant at The Mustard Seed, an acclaimed country-house restaurant in Ballingarry, Co. Limerick.
+
+- Managed guests' orders, table settings and overall service delivery
+- Relayed guests' needs to the kitchen staff so service ran smoothly

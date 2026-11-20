@@ -11,4 +11,9 @@ icon: adare manor.png
 featured: true
 ---
 
-Deep knowledge of an extensive wine list, enabling personalised recommendations and expert pairings with the property's culinary offerings. Excelled at upselling — consistently increasing guest spend on wines while enhancing the overall experience. Key contributor to strategic wine planning for events, crafting bespoke wine selections that created memorable experiences for discerning international clientele.
+Junior Sommelier at Adare Manor, Ireland's five-star Forbes-rated estate, serving an international clientele across fine dining and events.
+
+- Knew an extensive wine list in depth, giving personalised recommendations and pairing wines with the menu
+- Consistently lifted guests' wine spend through attentive, knowledgeable service
+- Planned bespoke wine selections for events
+- Earned WSET Level 2 Award in Wines (Merit) and the Court of Master Sommeliers Introductory certificate

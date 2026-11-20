@@ -106,4 +106,18 @@ const searchHaystack = [
   details.experience-item .prose-content :global(p:first-child) {
     margin-top: 0;
   }
+  details.experience-item .prose-content :global(ul) {
+    list-style: disc;
+    padding-left: 1.25rem;
+    margin-top: 0.5rem;
+  }
+  details.experience-item .prose-content :global(ul:first-child) {
+    margin-top: 0;
+  }
+  details.experience-item .prose-content :global(li) {
+    margin-top: 0.25rem;
+  }
+  details.experience-item .prose-content :global(li::marker) {
+    color: var(--accent);
+  }
 </style>
