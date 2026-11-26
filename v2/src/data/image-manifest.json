@@ -1470,6 +1470,30 @@
       }
     ]
   },
+  "project-bulgarian-handbook.png": {
+    "width": 1280,
+    "height": 673,
+    "webp": "project-bulgarian-handbook.webp",
+    "webpWidth": 1280,
+    "variants": [
+      {
+        "src": "project-bulgarian-handbook-160.webp",
+        "width": 160
+      },
+      {
+        "src": "project-bulgarian-handbook-320.webp",
+        "width": 320
+      },
+      {
+        "src": "project-bulgarian-handbook-512.webp",
+        "width": 512
+      },
+      {
+        "src": "project-bulgarian-handbook-720.webp",
+        "width": 720
+      }
+    ]
+  },
   "rlss.jpg": {
     "width": 300,
     "height": 300,
