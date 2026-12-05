@@ -5,7 +5,7 @@ description: A full-stack marketplace connecting learners with tutors and coache
 image: educoach.png
 tags: ["php", "mysql", "bootstrap", "docker", "html", "css"]
 stack: ["PHP 8.2", "MySQL / TiDB Cloud", "Bootstrap 5.3", "Docker", "Apache", "Render"]
-githubUrl: https://github.com/todor147/CS4116_Group_1
+githubUrl: https://github.com/todor147/educoach
 liveUrl: https://cs4116-group-1.onrender.com
 featured: true
 order: 2
