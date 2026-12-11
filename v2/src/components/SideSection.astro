@@ -14,7 +14,7 @@ const slug = title
   .toLowerCase()
   .replace(/[^a-z0-9]+/g, "-")
   .replace(/^-+|-+$/g, "");
-const headingId = id ? id : `sec-${slug}`;
+const headingId = id ? `${id}-title` : `sec-${slug}`;
 ---
 
 <!-- Only this component sets a section's vertical padding, and only padding-top. -->

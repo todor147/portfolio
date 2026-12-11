@@ -55,7 +55,7 @@ const contactLinks = [
     <h1 class="font-display tracking-[-0.02em]" style="font-size: clamp(2.25rem, 6vw, 3rem)">
       {CONTACT.name}
     </h1>
-    <p class="eyebrow mt-2">{variant.headline}</p>
+    <p class="eyebrow cv-eyebrow mt-2">{variant.headline}</p>
     <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm" style="color: var(--text-soft)">
       {contactLinks.map((c) => (
         <li class={c.printOnly ? "hidden print:list-item" : undefined}>
@@ -215,12 +215,21 @@ const contactLinks = [
 </article>
 
 <style>
+  /* The CV keeps its original eyebrow look, independent of the site-wide restyle. */
+  .cv-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
   .cv-section {
     margin-top: 2rem;
   }
   .cv-heading {
     font-family: var(--font-sans);
-    font-size: var(--text-eyebrow);
+    font-size: 0.8125rem;
     font-weight: 600;
     letter-spacing: 0.18em;
     text-transform: uppercase;

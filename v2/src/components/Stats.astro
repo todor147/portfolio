@@ -12,7 +12,7 @@ function monthsBetween(startYm: string, endYm: string): number {
   return (ey - sy) * 12 + (em - sm);
 }
 
-/** Years spent in a category â€” to now if still active there, otherwise
+/** Years spent in a category, to now if still active there, otherwise
  * frozen at the last end date so a wrapped-up trade stops accruing time. */
 function categoryYears(category: string): number {
   const entries = experience.filter((e) => e.data.category === category);
@@ -33,10 +33,10 @@ const certCount = certifications.filter((c) => !isExpired(c.data.expires)).lengt
 
 <section aria-label="In numbers" class="pt-(--spacing-section)">
   <Container size="wide">
-    <p
-      class="border-t border-(--rule) pt-8 font-display text-(length:--text-h3) leading-[1.45] max-w-[60ch] tabular-nums"
-    >
-      {softwareYears.toFixed(1)} years in software, since 2024. {hospitalityYears.toFixed(1)} years in hospitality, since 2022. {certCount} current certifications across five areas. Two languages, English and Bulgarian.
-    </p>
+    <div class="border-t border-(--rule) pt-8">
+      <p class="font-display text-(length:--text-h3) leading-[1.45] max-w-[60ch] tabular-nums">
+        {softwareYears.toFixed(1)} years in software, since 2024. {hospitalityYears.toFixed(1)} years in hospitality, since 2022. {certCount} current certifications across five areas. Two languages, English and Bulgarian.
+      </p>
+    </div>
   </Container>
 </section>

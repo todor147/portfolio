@@ -11,11 +11,11 @@ featured: true
 order: 0
 problem: "This was a technical take-home task for a job application. The brief described Ballykeel Motor Factors, a fictional parts supplier with two kinds of user. Staff upload the parts list as a CSV and must see what will change before anything is saved. Trade garages log in, search for a part and see their own price (list less 10%, 15% or 20% for Bronze, Silver or Gold) and the exact stock. The hard parts were money, messy files and making sure one garage can never see another's prices."
 approach: "Three layers, and each one only calls the layer below it: pure logic in core (pricing, CSV parsing, catalogue diffs), all SQL in data, and Flask blueprints in web. Money is stored as integer cents and worked out with Decimal, rounded half up per unit, with VAT at 23% added to the rounded net price. An upload becomes a preview of new, changed, removed and skipped rows. Nothing changes until staff confirm, big changes need a ticked warning, and the catalogue can be put back to how it was before any of the last 20 applied uploads. Garage routes take no customer id at all: the garage always comes from the session."
-contribution: "Sole developer, working with Claude Code. My first prompt asked it to interview me fully about the brief before any planning. The build then ran milestone by milestone through separate planner, implementer, validator and reviewer agents, with the tests kept green at each step. I made the calls where the brief was open, deployed the app to PythonAnywhere and ran a full end to end check on the live site."
+contribution: "Sole developer, working with Claude Code. My first prompt asked it to interview me fully about the brief before any planning. The build then ran milestone by milestone through separate planner, implementer, validator and reviewer agents, with the tests kept green at each step. I made the calls where the brief was open, and the app was deployed to PythonAnywhere and checked end-to-end on the live site."
 learnings: "Passing tests are not proof. The CSV parser let one unterminated quote swallow every later row without reporting them, and in replace mode those parts would have been deleted. 73 passing tests missed it, and a validator agent found it by testing broken files by hand. A second bug only showed up on the live site: HEAD requests to three forms ran their form code without a CSRF check. Both are fixed and guarded by tests now. They taught me to test the edges a happy-path suite never reaches, and to check the deployed app as well as the local one."
 ---
 
-> A price checker for a fictional motor factors, built as a take-home task: 547 automated tests, a live demo, and a written record of what the AI got wrong.
+> A price checker for a fictional motor factors: 547 automated tests, a live demo, and a written record of what the AI got wrong.
 
 Ballykeel Price Checker is a small Flask and SQLite web app. Staff at Ballykeel Motor Factors, the fictional client in the brief, upload a parts list from a CSV file. Trade garages log in and see their own discounted price and the exact stock for each part. The repository's build log records the plan, the decisions and the mistakes caught along the way.
 
@@ -49,5 +49,5 @@ The test logins for the live demo are in the repository's README. Other visitors
 - **Type:** Web app, a take-home task for a job application
 - **Role:** Sole developer, working with Claude Code
 - **Timeline:** Built 10 and 11 December 2026
-- **Hosting:** PythonAnywhere free account over HTTPS; waitress for running it behind a reverse proxy
+- **Hosting:** the live demo runs on a free PythonAnywhere account over HTTPS. For self-hosting, the app runs on waitress behind a reverse proxy.
 - **Tooling:** Git and GitHub, Claude Code, pytest, ruff

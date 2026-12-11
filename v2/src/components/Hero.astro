@@ -109,7 +109,9 @@ const carte = [
     animation-delay: calc(var(--i) * 90ms + 150ms);
   }
   dd {
-    flex: none;
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
     margin: 0;
     text-align: right;
     font-size: 1rem;
