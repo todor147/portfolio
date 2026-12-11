@@ -24,7 +24,7 @@ const carte = [
 
 <section class="relative pt-12 pb-14 md:pt-20 md:pb-20">
   <Container size="wide">
-    <div class="grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16 items-start">
+    <div class="grid gap-10 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] xl:gap-16 items-start">
       <!-- TEXT COLUMN -->
       <div>
         <p class="text-sm" style="color:var(--text-soft)">
@@ -62,13 +62,13 @@ const carte = [
       </div>
 
       <!-- PORTRAIT COLUMN -->
-      <div class="mx-auto w-full max-w-[18rem] md:max-w-[22rem] lg:max-w-[26rem] lg:justify-self-end">
+      <div class="mx-auto w-full max-w-[18rem] md:max-w-[22rem] xl:max-w-[26rem] xl:justify-self-end">
         <div class="aspect-[4/5] overflow-hidden rounded-3xl border border-(--rule)">
           <Picture
             src="headshot.jpg"
             alt="Todor Aleksandrov"
             class="w-full h-full object-cover"
-            sizes="(min-width: 1024px) 416px, (min-width: 768px) 352px, 288px"
+            sizes="(min-width: 1280px) 416px, (min-width: 768px) 352px, 288px"
             loading="eager"
             fetchpriority="high"
           />
@@ -95,6 +95,11 @@ const carte = [
     letter-spacing: -0.01em;
     line-height: 1.25;
     color: var(--text);
+  }
+  @media (min-width: 640px) {
+    dt {
+      white-space: nowrap;
+    }
   }
   dt::after {
     content: "";
