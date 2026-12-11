@@ -164,6 +164,9 @@ const typeScale = [
                   Headline three — a card title
                 </p>
               )}
+              {kind === "lede" && (
+                <p class="lede">A larger serif line under a page title, set in Fraunces.</p>
+              )}
               {kind === "body-lg" && (
                 <p class="text-lg leading-relaxed max-w-2xl" style="color:var(--text-soft)">
                   Larger body for introductory paragraphs and lede copy. Inter at 18 / 28 reads cleanly at this size and pairs beautifully with Fraunces above.
