@@ -69,11 +69,11 @@ const structuredData = [
 ];
 
 const sections = [
-  data.problem && { num: "01", label: "The problem", body: data.problem },
-  data.approach && { num: "02", label: "The approach", body: data.approach },
-  data.contribution && { num: "03", label: "My contribution", body: data.contribution },
-  data.learnings && { num: "04", label: "What I learned", body: data.learnings },
-].filter(Boolean) as { num: string; label: string; body: string }[];
+  data.problem && { label: "The problem", body: data.problem },
+  data.approach && { label: "The approach", body: data.approach },
+  data.contribution && { label: "My contribution", body: data.contribution },
+  data.learnings && { label: "What I learned", body: data.learnings },
+].filter(Boolean) as { label: string; body: string }[];
 ---
 
 <BaseLayout
@@ -82,41 +82,39 @@ const sections = [
   ogType="article"
   structuredData={structuredData}
 >
-  <Container size="narrow" class="pt-12 md:pt-16">
-    <a
-      href="/projects/"
-      class="inline-flex items-center gap-2 text-sm tracking-wide hover:text-(--accent) transition-colors"
-      style="color:var(--text-soft)"
-    >
-      <span aria-hidden="true">←</span> All projects
-    </a>
-
+  <Container size="wide" class="pt-12 md:pt-16">
     <!-- HEADER -->
-    <header class="mt-10 space-y-5">
-      <p class="eyebrow">Case study · {data.tagline}</p>
-      <h1
-        class="font-display tracking-[-0.03em]"
-        style="font-size:clamp(2.75rem, 6vw, 5rem); line-height:1.02;"
-      >
-        {data.title}
-      </h1>
-      <p class="text-lg md:text-xl leading-relaxed max-w-2xl" style="color:var(--text-soft)">
-        {data.description}
-      </p>
-
-      <div class="flex flex-wrap gap-1.5 pt-2">
-        {data.stack.map((tech) => <Tag>{tech}</Tag>)}
+    <header class="grid gap-6 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">
+      <div>
+        <a
+          href="/projects/"
+          class="text-sm underline decoration-(--rule-strong) underline-offset-4 hover:decoration-(--accent)"
+          style="color:var(--text-soft)"
+        >All projects</a>
       </div>
+      <div class="min-w-0">
+        <h1 class="font-display text-(length:--text-h1) leading-[1.04]">
+          {data.title}
+        </h1>
+        <p class="lede mt-5">{data.tagline}</p>
+        <p class="measure mt-6 text-[1.0625rem] leading-[1.7]">
+          {data.description}
+        </p>
 
-      <div class="flex flex-wrap gap-3 pt-4">
-        {data.liveUrl && (
-          <Button href={data.liveUrl} target="_blank" arrow>Live demo</Button>
-        )}
-        {data.githubUrl && (
-          <Button href={data.githubUrl} target="_blank" variant="outline">
-            View source
-          </Button>
-        )}
+        <div class="mt-6 flex flex-wrap gap-1.5">
+          {data.stack.map((tech) => <Tag>{tech}</Tag>)}
+        </div>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          {data.liveUrl && (
+            <Button href={data.liveUrl} target="_blank">Live demo</Button>
+          )}
+          {data.githubUrl && (
+            <Button href={data.githubUrl} target="_blank" variant="outline">
+              View source
+            </Button>
+          )}
+        </div>
       </div>
     </header>
   </Container>
@@ -126,10 +124,10 @@ const sections = [
     <Container size="wide" class="mt-12 md:mt-16">
       <div
         class:list={[
-          "rounded-3xl overflow-hidden border",
+          "rounded-3xl overflow-hidden border border-(--rule)",
           heroIsPortrait ? "flex justify-center py-6 md:py-8" : "aspect-[16/9]",
         ]}
-        style="border-color: color-mix(in oklab, var(--text) 10%, transparent); background: color-mix(in oklab, var(--text) 4%, transparent);"
+        style="background: color-mix(in oklab, var(--text) 4%, transparent);"
       >
         <Picture
           src={data.image}
@@ -140,76 +138,60 @@ const sections = [
           class={
             heroIsPortrait
               ? "h-auto max-h-[34rem] w-auto max-w-[70%] rounded-2xl border object-contain"
-              : "w-full h-full object-cover"
+              : "w-full h-full object-cover object-top"
           }
         />
       </div>
     </Container>
   )}
 
-  <!-- NUMBERED SECTIONS -->
-  <Container size="narrow" class="mt-16 md:mt-24 space-y-12 md:space-y-16">
+  <!-- CASE STUDY SECTIONS -->
+  <Container size="wide" class="mt-16 md:mt-24">
     {sections.map((sec) => (
-      <section class="grid md:grid-cols-[6rem_1fr] gap-4 md:gap-10">
-        <p
-          class="font-display text-3xl tracking-[-0.02em] tabular-nums"
-          style="color:var(--accent)"
-        >
-          {sec.num}
+      <section class="grid gap-3 border-t border-(--rule) py-8 md:py-10 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">
+        <h2 class="font-display text-(length:--text-h3) leading-tight">{sec.label}</h2>
+        <p class="measure text-[1.0625rem] leading-[1.7]" style="color:var(--text-soft)">
+          {sec.body}
         </p>
-        <div>
-          <h2 class="font-display text-2xl md:text-3xl tracking-[-0.01em] mb-3">
-            {sec.label}
-          </h2>
-          <p
-            class="text-base md:text-lg leading-relaxed"
-            style="color:var(--text-soft)"
-          >
-            {sec.body}
-          </p>
-        </div>
       </section>
     ))}
-  </Container>
 
-  <!-- MARKDOWN BODY -->
-  <Container size="narrow" class="mt-16 md:mt-24">
-    <hr class="rule mb-12" />
-    <div class="prose-content text-lg leading-relaxed space-y-6" style="color:var(--text-soft)">
-      <Content />
+    <!-- MARKDOWN BODY -->
+    <div class="grid gap-3 border-t border-(--rule) py-8 md:py-10 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">
+      <div aria-hidden="true" class="hidden lg:block"></div>
+      <div class="prose-content measure min-w-0 text-[1.0625rem] leading-[1.7] space-y-6" style="color:var(--text-soft)">
+        <Content />
+      </div>
     </div>
   </Container>
 
   <!-- PREV / NEXT NAVIGATION -->
-  <Container size="wide" class="mt-24 mb-(--spacing-section)">
-    <hr class="rule mb-10" />
+  <Container size="wide" class="mt-16 mb-(--spacing-section)">
     <nav
       aria-label="Project navigation"
-      class="grid sm:grid-cols-2 gap-4"
+      class="grid border-t border-b border-(--rule) sm:grid-cols-2"
     >
       <a
         href={`/projects/${prev.id}/`}
-        class="group/nav rounded-2xl p-6 border hover:border-(--accent) transition-colors"
-        style="border-color: color-mix(in oklab, var(--text) 10%, transparent);"
+        class="group block py-6 sm:pr-8"
       >
-        <p class="eyebrow mb-2">← Previous</p>
-        <p class="font-display text-2xl tracking-[-0.01em] group-hover/nav:text-(--accent) transition-colors">
+        <p class="text-sm" style="color:var(--text-soft)">Previous project</p>
+        <p class="mt-1 font-display text-2xl underline-offset-4 decoration-1 decoration-(--accent) group-hover:underline">
           {prev.data.title}
         </p>
-        <p class="text-sm mt-1" style="color:var(--text-soft)">
+        <p class="mt-1 text-sm" style="color:var(--text-soft)">
           {prev.data.tagline}
         </p>
       </a>
       <a
         href={`/projects/${next.id}/`}
-        class="group/nav rounded-2xl p-6 border text-right hover:border-(--accent) transition-colors"
-        style="border-color: color-mix(in oklab, var(--text) 10%, transparent);"
+        class="group block border-t border-(--rule) py-6 sm:border-t-0 sm:border-l sm:pl-8 sm:text-right"
       >
-        <p class="eyebrow mb-2">Next →</p>
-        <p class="font-display text-2xl tracking-[-0.01em] group-hover/nav:text-(--accent) transition-colors">
+        <p class="text-sm" style="color:var(--text-soft)">Next project</p>
+        <p class="mt-1 font-display text-2xl underline-offset-4 decoration-1 decoration-(--accent) group-hover:underline">
           {next.data.title}
         </p>
-        <p class="text-sm mt-1" style="color:var(--text-soft)">
+        <p class="mt-1 text-sm" style="color:var(--text-soft)">
           {next.data.tagline}
         </p>
       </a>
@@ -220,8 +202,8 @@ const sections = [
 <style is:global>
   .prose-content h2 {
     font-family: var(--font-display);
-    font-size: clamp(1.5rem, 2.5vw, 2rem);
-    margin-top: 2rem;
+    font-size: var(--text-h3);
+    margin-top: 2.5rem;
     margin-bottom: 0.75rem;
     letter-spacing: -0.01em;
     color: var(--text);
@@ -246,6 +228,18 @@ const sections = [
   .prose-content a:hover {
     text-decoration-color: var(--accent);
   }
+  .prose-content blockquote {
+    margin: 0 0 2rem;
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--accent);
+    font-family: var(--font-display);
+    font-size: var(--text-lede);
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .prose-content blockquote p {
+    margin: 0;
+  }
   .prose-content ul {
     list-style: disc;
     padding-left: 1.25rem;
@@ -261,8 +255,8 @@ const sections = [
     width: 100%;
     height: auto;
     display: block;
-    border-radius: 1rem;
-    border: 1px solid color-mix(in oklab, var(--text) 10%, transparent);
+    border-radius: 0.625rem;
+    border: 1px solid var(--rule);
     margin-top: 1.5rem;
   }
   .screenshot-grid {
@@ -273,7 +267,7 @@ const sections = [
   }
   .screenshot-grid img {
     margin-top: 0;
-    border-radius: 1.25rem;
+    border-radius: 0.625rem;
     object-fit: cover;
     width: 100%;
     height: auto;

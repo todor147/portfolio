@@ -7,7 +7,9 @@ interface Props {
   target?: string;
   rel?: string;
   download?: boolean | string;
+  /** Accepted for compatibility; renders no arrow. */
   arrow?: boolean;
+  /** Accepted for compatibility; renders no data-magnetic. */
   magnetic?: boolean;
   class?: string;
   id?: string;
@@ -22,19 +24,17 @@ const {
   target,
   rel,
   download,
-  arrow = false,
-  magnetic = false,
   class: className = "",
   id,
   ariaLabel,
 } = Astro.props;
 
 const base =
-  "group inline-flex items-center gap-2 font-medium tracking-[0.01em] transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-(--accent) focus-visible:ring-offset-(--bg) rounded-full whitespace-nowrap";
+  "group inline-flex items-center gap-2 font-medium tracking-[0.01em] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-(--accent) focus-visible:ring-offset-(--bg) rounded-md whitespace-nowrap";
 
 const variants = {
   primary:
-    "bg-burgundy-600 text-cream hover:bg-burgundy-700 active:bg-burgundy-800 shadow-sm hover:shadow-md",
+    "bg-burgundy-600 text-cream hover:bg-burgundy-700 active:bg-burgundy-800",
   outline:
     "border border-(--accent) text-(--accent) hover:bg-(--accent) hover:text-(--on-accent)",
   ghost:
@@ -66,16 +66,7 @@ const finalRel = rel ?? (target === "_blank" ? "noopener noreferrer" : undefined
   rel={finalRel}
   download={download === true ? "" : download || undefined}
   aria-label={ariaLabel}
-  data-magnetic={magnetic ? "" : undefined}
   class={finalClass}
 >
   <slot />
-  {arrow && (
-    <span
-      aria-hidden="true"
-      class="inline-block transition-transform duration-300 group-hover:translate-x-1"
-    >
-      →
-    </span>
-  )}
 </Tag>

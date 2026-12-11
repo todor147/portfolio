@@ -38,7 +38,7 @@ const activeCue = "underline decoration-2 underline-offset-[6px]";
             href={link.href}
             aria-current={active ? "page" : undefined}
             class:list={[
-              "px-2.5 py-2 text-sm tracking-wide rounded-full transition-colors hover:text-(--accent)",
+              "px-2.5 py-2 text-sm tracking-wide rounded-md transition-colors hover:text-(--accent)",
               active && activeCue,
             ]}
             style={active ? "color: var(--accent)" : "color: var(--text-soft)"}
@@ -56,7 +56,7 @@ const activeCue = "underline decoration-2 underline-offset-[6px]";
           aria-expanded="false"
           aria-controls="more-panel"
           class:list={[
-            "inline-flex items-center gap-1 px-2.5 py-2 text-sm tracking-wide rounded-full transition-colors select-none hover:text-(--accent)",
+            "inline-flex items-center gap-1 px-2.5 py-2 text-sm tracking-wide rounded-md transition-colors select-none hover:text-(--accent)",
             moreActive && activeCue,
           ]}
           style={moreActive ? "color: var(--accent)" : "color: var(--text-soft)"}
@@ -112,11 +112,6 @@ const activeCue = "underline decoration-2 underline-offset-[6px]";
                     {link.note}
                   </p>
                 </div>
-                <span
-                  class="text-sm flex-shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
-                  style="color: var(--text-soft)"
-                  aria-hidden="true"
-                >→</span>
               </a>
             );
           })}
@@ -129,7 +124,7 @@ const activeCue = "underline decoration-2 underline-offset-[6px]";
       <button
         type="button"
         data-palette-open
-        class="inline-flex items-center justify-center gap-2 h-10 min-w-10 px-0 lg:px-3 rounded-full border border-[color-mix(in_oklab,var(--text)_15%,transparent)] hover:border-(--accent) hover:text-(--accent) transition-colors"
+        class="inline-flex items-center justify-center gap-2 h-10 min-w-10 px-0 lg:px-3 rounded-md border border-[color-mix(in_oklab,var(--text)_15%,transparent)] hover:border-(--accent) hover:text-(--accent) transition-colors"
       >
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5" />
@@ -147,7 +142,7 @@ const activeCue = "underline decoration-2 underline-offset-[6px]";
         href="/contact/"
         aria-current={path === "/contact/" ? "page" : undefined}
         class:list={[
-          "hidden lg:inline-flex items-center px-5 py-2 text-sm font-medium tracking-wide rounded-full transition-opacity hover:opacity-90",
+          "hidden lg:inline-flex items-center px-5 py-2 text-sm font-medium tracking-wide rounded-md transition-opacity hover:opacity-90",
           path === "/contact/" && "underline decoration-2 underline-offset-4",
         ]}
         style="background: var(--accent); color: var(--on-accent)"
@@ -162,7 +157,7 @@ const activeCue = "underline decoration-2 underline-offset-[6px]";
         aria-label="Open menu"
         aria-expanded="false"
         aria-controls="mobile-menu"
-        class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[color-mix(in_oklab,var(--text)_15%,transparent)] hover:border-(--accent) hover:text-(--accent) transition-colors"
+        class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-[color-mix(in_oklab,var(--text)_15%,transparent)] hover:border-(--accent) hover:text-(--accent) transition-colors"
       >
         <span aria-hidden="true" data-menu-icon>☰</span>
       </button>
@@ -181,7 +176,7 @@ const activeCue = "underline decoration-2 underline-offset-[6px]";
           <a
             href="/cv/"
             aria-current={path === "/cv/" ? "page" : undefined}
-            class="inline-flex items-center justify-center rounded-full border border-(--accent) px-4 py-3 text-base font-medium"
+            class="inline-flex items-center justify-center rounded-md border border-(--accent) px-4 py-3 text-base font-medium"
             style="color: var(--accent)"
           >
             CV
@@ -189,7 +184,7 @@ const activeCue = "underline decoration-2 underline-offset-[6px]";
           <a
             href="/contact/"
             aria-current={path === "/contact/" ? "page" : undefined}
-            class="inline-flex items-center justify-center rounded-full px-4 py-3 text-base font-medium"
+            class="inline-flex items-center justify-center rounded-md px-4 py-3 text-base font-medium"
             style="background: var(--accent); color: var(--on-accent)"
           >
             Contact
@@ -212,7 +207,7 @@ const activeCue = "underline decoration-2 underline-offset-[6px]";
           );
         })}
         <p
-          class="pt-5 pb-2 text-[0.65rem] font-semibold tracking-widest uppercase"
+          class="pt-5 pb-2 text-sm font-medium"
           style="color: var(--text-soft)"
         >
           More

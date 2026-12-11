@@ -71,7 +71,7 @@ const allTags = [...tagCounts.entries()]
       <button
         type="button"
         aria-pressed="true"
-        class="proj-tag-btn active inline-flex items-center min-h-10 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide uppercase border transition-all"
+        class="proj-tag-btn active inline-flex items-center min-h-10 px-3.5 py-1.5 rounded-md text-xs font-medium border transition-colors"
         data-tag="all"
         style="border-color: var(--accent); background: var(--accent); color: var(--on-accent, #FAF6F0);"
       >
@@ -80,7 +80,7 @@ const allTags = [...tagCounts.entries()]
       {allTags.map((tag) => (
         <button
           type="button"
-          class="proj-tag-btn inline-flex items-center min-h-10 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide uppercase border transition-all"
+          class="proj-tag-btn inline-flex items-center min-h-10 px-3.5 py-1.5 rounded-md text-xs font-medium border transition-colors"
           data-tag={tag.id}
           aria-pressed="false"
           style="border-color: var(--field-border, color-mix(in oklab, var(--text) 45%, transparent)); color: var(--text-soft);"

@@ -2,132 +2,142 @@
 import Container from "./Container.astro";
 import Button from "./Button.astro";
 import Picture from "./Picture.astro";
+
+const link =
+  "underline decoration-(--rule-strong) underline-offset-4 hover:decoration-(--accent) transition-colors";
+
+const carte = [
+  {
+    role: "Junior Software Engineer",
+    place: "VMotion IT Solutions",
+    href: "/experience/#vmotion-junior-software-engineer",
+  },
+  { role: "Duty Manager, part-time", place: "Aura Grove Island", href: "/water/" },
+  { role: "Former Junior Sommelier", place: "Adare Manor", href: "/sommelier/" },
+  {
+    role: "Interpreter",
+    place: "Bulgarian (native) and English (C2)",
+    href: "/language/",
+  },
+];
 ---
 
-<section class="relative pt-12 pb-20 md:pt-20 md:pb-28 overflow-hidden">
-  <!-- Subtle background ornament -->
-  <div
-    aria-hidden="true"
-    class="pointer-events-none absolute inset-0 -z-10"
-    style="background:
-      radial-gradient(60% 50% at 15% 0%, color-mix(in oklab, var(--accent) 8%, transparent), transparent 70%),
-      radial-gradient(50% 40% at 95% 30%, color-mix(in oklab, var(--accent) 5%, transparent), transparent 70%);"
-  >
-  </div>
-
+<section class="relative pt-12 pb-14 md:pt-20 md:pb-20">
   <Container size="wide">
-    <div class="grid lg:grid-cols-[1.4fr_1fr] gap-10 md:gap-16 items-center">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16 items-start">
       <!-- TEXT COLUMN -->
-      <div class="space-y-6 md:space-y-10">
-        <p class="eyebrow">Portfolio · 2026</p>
-
-        <h1
-          class="font-display tracking-[-0.03em] leading-[0.98]"
-          style="font-size:clamp(3.5rem, 9vw, 7rem)"
-        >
-          <span class="block">Todor</span>
-          <span class="block" style="color:var(--accent)">Aleksandrov</span>
-        </h1>
-
-        <div class="flex items-center gap-4">
-          <span class="h-px flex-shrink-0 w-12" style="background:color-mix(in oklab, var(--text) 25%, transparent)"></span>
-          <p
-            class="font-display italic text-xl md:text-2xl"
-            style="color:var(--text-soft)"
-          >
-            <span class="whitespace-nowrap">Software Engineer</span> <span class="whitespace-nowrap"><span style="color:var(--accent)">·</span> Sommelier</span>
-          </p>
-        </div>
-
-        <p
-          class="text-lg md:text-xl leading-relaxed max-w-xl"
-          style="color:var(--text)"
-        >
-          Currently a Junior Software Engineer at <a
-            href="/experience/#vmotion-junior-software-engineer"
-            class="underline decoration-[color-mix(in_oklab,var(--accent)_45%,transparent)] underline-offset-4 hover:decoration-(--accent) transition-colors">VMotion IT Solutions</a
-          > and part-time Duty Manager at
-          <a
-            href="/water/"
-            class="underline decoration-[color-mix(in_oklab,var(--accent)_45%,transparent)] underline-offset-4 hover:decoration-(--accent) transition-colors">Aura — Grove Island</a
-          >. Former <a
-            href="/sommelier/"
-            class="underline decoration-[color-mix(in_oklab,var(--accent)_45%,transparent)] underline-offset-4 hover:decoration-(--accent) transition-colors">Junior Sommelier at Adare Manor</a
-          >. BSc Computer Science graduate (UL, 2026), now studying MSc AI &amp; Machine Learning at UL.
+      <div>
+        <p class="text-sm" style="color:var(--text-soft)">
+          Limerick, Ireland. Irish citizen since 2025.
         </p>
 
-        <div class="flex flex-wrap items-center gap-3 pt-2">
-          <Button href="/projects/" arrow magnetic>View work</Button>
-          <Button href="/contact/" variant="outline">Get in touch</Button>
-          <Button
-            href="/cv/"
-            variant="ghost"
-          >View CV</Button>
-        </div>
-
-        <ul
-          class="flex flex-wrap gap-x-6 gap-y-2 pt-4 text-sm"
-          style="color:var(--text-soft)"
+        <h1
+          class="mt-6 font-display text-(length:--text-display) leading-[0.98] tracking-[-0.03em]"
         >
-          <li class="inline-flex items-center gap-2">
-            <span
-              class="inline-block w-1.5 h-1.5 rounded-full"
-              style="background:var(--accent)"
-              aria-hidden="true"></span>
-            Limerick, Ireland
-          </li>
-          <li class="inline-flex items-center gap-2">
-            <span
-              class="inline-block w-1.5 h-1.5 rounded-full"
-              style="background:#22c55e"
-              aria-hidden="true"></span>
-            Junior Software Engineer at VMotion
-          </li>
-          <li class="inline-flex items-center gap-2">
-            <span aria-hidden="true">🇮🇪</span>
-            Irish citizen since 2025
-          </li>
-          <li class="inline-flex items-center gap-2">
-            <span aria-hidden="true">·</span>
-            EN · BG (C2 / native)
-          </li>
-        </ul>
+          <span class="block">Todor</span>
+          <span class="block">Aleksandrov</span>
+        </h1>
+
+        <!-- The carte: set like a wine list, role, dotted leader, place. -->
+        <dl class="carte mt-10 max-w-[44rem]">
+          {carte.map((row, i) => (
+            <div class="carte-row" style={`--i:${i}`}>
+              <dt>{row.role}</dt>
+              <dd>
+                <a href={row.href} class={link}>{row.place}</a>
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        <p class="mt-8 text-lg leading-relaxed max-w-[60ch]">
+          BSc Computer Science graduate (UL, 2026), now studying MSc AI &amp; Machine Learning at UL.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <Button href="/projects/">View work</Button>
+          <Button href="/contact/" variant="outline">Get in touch</Button>
+          <Button href="/cv/" variant="ghost">View CV</Button>
+        </div>
       </div>
 
       <!-- PORTRAIT COLUMN -->
-      <div class="relative isolate lg:order-last" data-reveal data-reveal-delay="120">
-        <!-- Decorative frame -->
-        <div
-          aria-hidden="true"
-          class="absolute -inset-4 -z-10 rounded-[2.5rem] rotate-[-2deg]"
-          style="background:color-mix(in oklab, var(--accent) 12%, transparent)"
-        >
-        </div>
-
-        <div
-          class="relative aspect-[4/5] max-w-[18rem] md:max-w-[28rem] mx-auto rounded-[2rem] overflow-hidden border"
-          style="border-color:color-mix(in oklab, var(--text) 12%, transparent)"
-        >
+      <div class="mx-auto w-full max-w-[18rem] md:max-w-[22rem] lg:max-w-[26rem] lg:justify-self-end">
+        <div class="aspect-[4/5] overflow-hidden rounded-3xl border border-(--rule)">
           <Picture
             src="headshot.jpg"
             alt="Todor Aleksandrov"
             class="w-full h-full object-cover"
-            sizes="(min-width: 768px) 448px, 288px"
+            sizes="(min-width: 1024px) 416px, (min-width: 768px) 352px, 288px"
             loading="eager"
             fetchpriority="high"
           />
-        </div>
-
-        <!-- Floating signature card -->
-        <div
-          class="hidden md:block absolute -bottom-6 left-6 rounded-2xl px-5 py-4 backdrop-blur-md"
-          style="background:color-mix(in oklab, var(--bg) 70%, transparent); border:1px solid color-mix(in oklab, var(--text) 15%, transparent); box-shadow: 0 12px 32px color-mix(in oklab, var(--text) 12%, transparent);"
-        >
-          <p class="eyebrow mb-1">Currently</p>
-          <p class="font-display text-lg leading-tight">Junior Software Engineer</p>
-          <p class="text-xs mt-0.5" style="color:var(--text-soft)">VMotion IT Solutions · 2026</p>
         </div>
       </div>
     </div>
   </Container>
 </section>
+
+<style>
+  .carte-row {
+    display: flex;
+    align-items: baseline;
+    padding-block: 0.35rem;
+  }
+  dt {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: baseline;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.25rem, 1rem + 1.1vw, 1.75rem);
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    color: var(--text);
+  }
+  dt::after {
+    content: "";
+    flex: 1;
+    min-width: 1.5rem;
+    margin-inline: 0.75rem;
+    border-bottom: 2px dotted color-mix(in oklab, var(--accent) 50%, transparent);
+    position: relative;
+    top: -0.3em;
+    transform-origin: left;
+    animation: leader 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i) * 90ms + 150ms);
+  }
+  dd {
+    flex: none;
+    margin: 0;
+    text-align: right;
+    font-size: 1rem;
+  }
+  @keyframes leader {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @media (max-width: 639px) {
+    .carte-row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    dt::after {
+      display: none;
+    }
+    dd {
+      text-align: left;
+      color: var(--text-soft);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    dt::after {
+      animation: none;
+    }
+  }
+</style>

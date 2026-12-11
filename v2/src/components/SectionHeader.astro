@@ -25,19 +25,20 @@ const {
 const alignClass = align === "center" ? "text-center mx-auto" : "text-left";
 const Heading = `h${level}` as keyof HTMLElementTagNameMap;
 const headingSize = {
-  1: compact ? "text-(length:--text-h1) leading-[1.05]" : "text-(length:--text-display) leading-[1.02]",
-  2: "text-(length:--text-h1) leading-[1.05]",
-  3: "text-(length:--text-h2) leading-[1.1]",
+  1: "text-(length:--text-h1) leading-[1.04]",
+  2: "text-(length:--text-h2) leading-[1.1]",
+  3: "text-(length:--text-h3) leading-[1.2]",
 }[level];
 ---
 
-<header data-reveal={level === 1 ? undefined : ""} class:list={[compact ? "max-w-3xl space-y-2" : "max-w-3xl space-y-4", alignClass, className]}>
-  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+<header class:list={[compact ? "max-w-3xl space-y-2" : "max-w-3xl space-y-4", alignClass, className]}>
+  {/* The eyebrow acts as a running head, so it only appears on page titles. */}
+  {eyebrow && level === 1 && <p class="eyebrow">{eyebrow}</p>}
   <Heading class:list={["font-display tracking-[-0.02em]", headingSize]}>
     {title}
   </Heading>
   {subtitle && (
-    <p class:list={["leading-relaxed", compact ? "text-base" : "text-lg"]} style="color: var(--text-soft)">
+    <p class:list={["leading-relaxed max-w-[60ch]", compact ? "text-base" : "text-lg"]} style="color: var(--text-soft)">
       {subtitle}
     </p>
   )}
