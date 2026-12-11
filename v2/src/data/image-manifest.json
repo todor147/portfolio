@@ -1470,6 +1470,30 @@
       }
     ]
   },
+  "project-ballykeel-price-checker.png": {
+    "width": 1280,
+    "height": 720,
+    "webp": "project-ballykeel-price-checker.webp",
+    "webpWidth": 1280,
+    "variants": [
+      {
+        "src": "project-ballykeel-price-checker-160.webp",
+        "width": 160
+      },
+      {
+        "src": "project-ballykeel-price-checker-320.webp",
+        "width": 320
+      },
+      {
+        "src": "project-ballykeel-price-checker-512.webp",
+        "width": 512
+      },
+      {
+        "src": "project-ballykeel-price-checker-720.webp",
+        "width": 720
+      }
+    ]
+  },
   "project-bulgarian-handbook.png": {
     "width": 1280,
     "height": 673,
