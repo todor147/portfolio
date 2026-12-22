@@ -1,0 +1,48 @@
+---
+/**
+ * On phones, shows the first `first` children of the list with id `for` and a button for the rest.
+ * Put `data-more={first}` on that list. Wider screens and pages without JavaScript show everything.
+ */
+interface Props {
+  for: string;
+  /** Items in the list, and how many stay visible. */
+  total: number;
+  first: 2 | 3 | 4;
+  /** Plural noun, e.g. "certificates". */
+  noun: string;
+}
+const { for: target, total, first, noun } = Astro.props;
+const more = `Show ${total - first} more ${noun}`;
+---
+
+{total > first && (
+  <button
+    type="button"
+    class="more-btn mt-5 min-h-11 w-full rounded-full border border-(--accent) px-5 text-sm font-medium text-(--accent)"
+    aria-expanded="false"
+    aria-controls={target}
+    data-more-label={more}
+  >
+    {more}
+  </button>
+)}
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".more-btn").forEach((btn) => {
+    const list = document.getElementById(btn.getAttribute("aria-controls") ?? "");
+    if (!list) return;
+    btn.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      list.toggleAttribute("data-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "Show fewer" : (btn.dataset.moreLabel ?? "Show more");
+      if (open) {
+        const next = list.children[Number(list.dataset.more)] as HTMLElement | undefined;
+        next?.setAttribute("tabindex", "-1");
+        next?.focus({ preventScroll: true });
+      } else {
+        btn.scrollIntoView({ block: "center", behavior: "instant" });
+      }
+    });
+  });
+</script>

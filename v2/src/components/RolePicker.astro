@@ -1,0 +1,108 @@
+---
+import { getEntry } from "astro:content";
+import Container from "./Container.astro";
+import Button from "./Button.astro";
+import { CV_PDFS } from "../lib/cv";
+import { formatRange } from "../lib/dates";
+
+const project = async (id: string) => {
+  const p = await getEntry("projects", id);
+  if (!p) throw new Error(`RolePicker: unknown project ${id}`);
+  return { href: `/projects/${id}/`, label: p.data.title, note: p.data.tagline };
+};
+const role = async (id: string) => {
+  const e = await getEntry("experience", id);
+  if (!e) throw new Error(`RolePicker: unknown role ${id}`);
+  const d = e.data;
+  return { href: `/experience/#${id}`, label: d.title, note: `${d.employerShort ?? d.employer}, ${formatRange(d.start, d.end, d.current)}` };
+};
+
+const options = [
+  {
+    id: "software", label: "Software",
+    roles: ["vmotion-junior-software-engineer", "amcs-temp-associate-software-engineer", "amcs-temp-associate-software-developer"],
+    work: [await project("ev-route-optimizer"), await project("educoach"), await project("monkey-rescue")],
+  },
+  {
+    id: "wine", label: "Wine",
+    roles: ["adare-junior-sommelier", "adare-senior-fb-assistant", "mustard-seed-fb-assistant"],
+    work: [
+      { href: "/sommelier/#pairing-tool", label: "Pairing tool", note: "33 dishes, each with a wine and a reason" },
+      { href: "/cellar/", label: "The cellar", note: "Tasting notes on the bottles I own" },
+      { href: "/wine-map/", label: "Bulgarian wine map", note: "The producers, and the ones I visited" },
+    ],
+  },
+  {
+    id: "customer-service", label: "Customer service",
+    roles: ["aura-grove-island-duty-manager", "ul-itd-computing-assistant", "translation-ie-interpreter"],
+    work: [
+      { href: "/certifications/", label: "Certifications", note: "Language, safety and service certificates" },
+      { href: "/language/", label: "Interpreting", note: "Bulgarian and English, with a phrasebook" },
+      { href: "/water/", label: "Running a pool", note: "Safety work and emergency scenarios" },
+    ],
+  },
+];
+const panels = await Promise.all(options.map(async (o) => ({ ...o, roleLinks: await Promise.all(o.roles.map(role)) })));
+---
+
+<section class="pt-(--spacing-section)" aria-labelledby="hiring-title">
+  <Container size="wide">
+    <div class="picker rounded-3xl border p-4 sm:p-8" style="border-color: color-mix(in oklab, var(--text) 10%, transparent); background: color-mix(in oklab, var(--surface) 60%, transparent);">
+      <h2 id="hiring-title" class="font-display text-lg sm:text-(length:--text-h3) tracking-[-0.01em]">Hiring? Pick the kind of work.</h2>
+      <fieldset class="mt-2 sm:mt-4">
+        <legend class="sr-only">Kind of work</legend>
+        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+          {panels.map((o, i) => (
+            <label class="pill inline-flex items-center min-h-11 px-3 sm:px-4 rounded-full border text-sm font-medium cursor-pointer">
+              <input type="radio" name="hiring" value={o.id} checked={i === 0} class="sr-only" />
+              {o.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      {panels.map((o) => (
+        <div class="panel mt-3 sm:mt-6 gap-2 lg:gap-6 lg:grid-cols-3" data-for={o.id}>
+          <div>
+            <h3 class="eyebrow sr-only lg:not-sr-only">{o.label} CV</h3>
+            <div class="flex flex-wrap gap-3 lg:mt-3">
+              <Button href={`/cv/${o.id}/`} size="sm" ariaLabel={`Read the ${o.label.toLowerCase()} CV`}>Read CV online</Button>
+              <Button href={CV_PDFS[o.id]} size="sm" variant="outline" download ariaLabel={`Download the ${o.label.toLowerCase()} CV (PDF)`}>PDF ↓</Button>
+            </div>
+          </div>
+          {[{ title: "Roles", links: o.roleLinks }, { title: o.id === "software" ? "Projects" : "Related work", links: o.work }].map((g) => (
+            <div>
+              <h3 class="eyebrow">{g.title}</h3>
+              <ul class="links text-sm lg:mt-2">
+                {g.links.map((l) => (
+                  <li class="lg:py-1.5">
+                    <a href={l.href} class="inline-block py-0.5 lg:py-0 font-medium underline underline-offset-4 decoration-1 hover:decoration-2" style="color:var(--accent)">{l.label}</a>
+                    <span class="hidden lg:block mt-0.5" style="color:var(--text-soft)">{l.note}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  </Container>
+</section>
+
+<style>
+  .pill { border-color: var(--field-border); position: relative; }
+  .pill:hover { border-color: var(--accent); }
+  .pill:has(:checked) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .pill:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+  /* Below three columns the links run on in a line, to keep the panel short. */
+  @media (width < 64rem) {
+    .links { display: flex; flex-wrap: wrap; column-gap: 1rem; }
+  }
+  .panel { display: grid; }
+  /* Browsers without :has() simply list all three. */
+  @supports selector(:has(*)) {
+    .panel { display: none; }
+    .picker:has([value="software"]:checked) [data-for="software"],
+    .picker:has([value="wine"]:checked) [data-for="wine"],
+    .picker:has([value="customer-service"]:checked) [data-for="customer-service"] { display: grid; }
+  }
+</style>

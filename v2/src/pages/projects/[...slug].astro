@@ -5,6 +5,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Container from "../../components/Container.astro";
 import Button from "../../components/Button.astro";
 import Tag from "../../components/Tag.astro";
+import EvDemo from "../../components/EvDemo.astro";
 import Picture from "../../components/Picture.astro";
 import { breadcrumbs, clean, personId } from "../../lib/structured-data";
 import manifest from "../../data/image-manifest.json";
@@ -118,7 +119,11 @@ const sections = [
             View source
           </Button>
         )}
+        {project.id === "ev-route-optimizer" && <Button href="#ev-demo" variant="outline">Try the demo</Button>}
       </div>
+      {data.liveUrl && data.liveNote && (
+        <p class="text-sm" style="color:var(--text-soft)">{data.liveNote}</p>
+      )}
     </header>
   </Container>
 
@@ -172,6 +177,12 @@ const sections = [
       </section>
     ))}
   </Container>
+
+  {project.id === "ev-route-optimizer" && (
+    <Container size="narrow" class="mt-12 md:mt-16">
+      <EvDemo />
+    </Container>
+  )}
 
   <!-- MARKDOWN BODY -->
   <Container size="narrow" class="mt-12 md:mt-16">

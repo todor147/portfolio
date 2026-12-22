@@ -1,6 +1,6 @@
 # Todor Aleksandrov — Portfolio (v2)
 
-Personal portfolio site: experience, projects, certifications, tailored CVs, plus a few interactive pages (wine pairing, lifeguard scenarios, Bulgarian phrasebook, cellar).
+Personal portfolio site: experience, projects, certifications, tailored CVs, plus a few interactive pages (wine pairing, lifeguard scenarios, Bulgarian phrasebook, cellar), a travel section at `/travel/` and a map of Bulgarian wine producers at `/wine-map/`.
 
 ## Stack
 
@@ -14,7 +14,7 @@ Personal portfolio site: experience, projects, certifications, tailored CVs, plu
 ```
 src/
   content/       achievements, cellar, certifications, education, experience,
-                 pairings, phrases, projects, scenarios, volunteering
+                 pairings, phrases, projects, scenarios, travel, volunteering
   pages/         routes (/cv/[variant]/ renders each CV view)
   components/    UI + CvDocument.astro (the printable CV)
   lib/           cv.ts (CV variants, PDF paths), search-index.ts, dates, helpers
@@ -76,4 +76,4 @@ Until the secret exists the workflow prints a notice and exits successfully.
 
 ## Updating content
 
-Add or edit a Markdown file in the matching `src/content/<collection>/` folder, following the frontmatter of existing entries (schemas are in `src/content.config.ts`). Pages, CV variants, and the command-palette search index pick it up on the next build. CV variant rules (which categories each view includes) are in `src/lib/cv.ts`.
+Add or edit a Markdown file in the matching `src/content/<collection>/` folder, following the frontmatter of existing entries (schemas are in `src/content.config.ts`). Pages, CV variants, and the command-palette search index pick it up on the next build. CV variant rules (which categories each view includes) are in `src/lib/cv.ts`. A trip is one Markdown file in `src/content/travel/`, holding its places, route, parts and stops.

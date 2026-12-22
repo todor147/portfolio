@@ -31,7 +31,7 @@
   --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
 
   /* Type scale (fluid via clamp) */
-  --text-display: clamp(3.5rem, 8vw, 6rem);
+  --text-display: clamp(2.875rem, min(14.4vw, max(3.5rem, 8vw)), 6rem);
   --text-h1: clamp(2.5rem, 5vw, 4rem);
   --text-h2: clamp(2rem, 3.5vw, 2.75rem);
   --text-h3: clamp(1.375rem, 2vw, 1.75rem);
@@ -338,4 +338,14 @@ main:focus { outline: none; }
   section, article { break-inside: avoid; }
   h1, h2, h3 { break-after: avoid; }
   img { max-width: 100% !important; height: auto !important; break-inside: avoid; }
+}
+
+/* ───────────────── "Show more" lists on phones (ShowMore.astro) ───────────────── */
+
+.more-btn { display: none; }
+@media screen and (max-width: 767px) {
+  html.js .more-btn { display: block; }
+  html.js [data-more="2"]:not([data-open]) > :nth-child(n + 3),
+  html.js [data-more="3"]:not([data-open]) > :nth-child(n + 4),
+  html.js [data-more="4"]:not([data-open]) > :nth-child(n + 5) { display: none; }
 }

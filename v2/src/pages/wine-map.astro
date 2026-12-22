@@ -1,0 +1,71 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Container from "../components/Container.astro";
+import SectionHeader from "../components/SectionHeader.astro";
+import BulgariaMap from "../components/BulgariaMap.astro";
+import Button from "../components/Button.astro";
+import Tag from "../components/Tag.astro";
+import { WINE_PLACES } from "../lib/wine-map";
+
+const bottles = (await getCollection("cellar"))
+  .filter((b) => b.data.location === "bulgaria")
+  .sort((a, b) => a.data.order - b.data.order);
+const listed = WINE_PLACES.flatMap((p) => p.producers.map((x) => x.producer));
+const inCellar = new Set(bottles.map((b) => b.data.producer));
+const problems = [
+  ...[...inCellar].filter((p) => !listed.includes(p)).map((p) => `not on the map: ${p}`),
+  ...listed.filter((p) => !inCellar.has(p)).map((p) => `no bottle in the cellar: ${p}`),
+];
+if (problems.length) throw new Error(`wine-map: ${problems.join("; ")}`);
+
+const visited = WINE_PLACES.flatMap((p) => p.producers).filter((p) => p.visited).length;
+const points = WINE_PLACES.map((p) => ({
+  name: p.place, lat: p.lat, lon: p.lon, side: p.side, label: "always" as const, filled: p.producers.some((x) => x.visited),
+}));
+---
+
+<BaseLayout
+  title="Bulgarian Wine Map — Todor Aleksandrov"
+  description={`The ${listed.length} Bulgarian producers in my cellar on a map, with the bottles and the ${visited} I visited in July 2026.`}
+>
+  <Container size="wide" class="pt-(--spacing-page) pb-(--spacing-section)">
+    <SectionHeader level={1} compact rule eyebrow="The cellar, on a map" title="Bulgarian wine map" subtitle={`The ${listed.length} Bulgarian producers in my cellar. I visited ${visited} of them in July 2026.`} />
+    <figure class="mt-10">
+      <div class="mx-auto max-w-5xl">
+        <BulgariaMap id="wine" title="Bulgarian producers in my cellar" description="Seven places marked on a map of Bulgaria. The list below gives the same places, producers and bottles." points={points} />
+      </div>
+      <figcaption class="mt-4 text-sm" style="color:var(--text-soft)">Filled dots are places with a producer I visited. The list below has everything on the map.</figcaption>
+    </figure>
+
+    <ul class="mt-12 border-t" style="border-color: color-mix(in oklab, var(--text) 12%, transparent);">
+      {WINE_PLACES.map((p) => (
+        <li class="grid gap-4 border-b py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12" style="border-color: color-mix(in oklab, var(--text) 12%, transparent);">
+          <div>
+            <h2 class="font-display text-2xl tracking-[-0.01em]">{p.place}</h2>
+            <p class="mt-1 text-sm" style="color:var(--text-soft)">{p.region}</p>
+          </div>
+          <div class="space-y-6">
+            {p.producers.map((x) => (
+              <div>
+                <h3 class="font-display text-lg">
+                  {x.producer} {x.visited && <span class="ml-1 align-middle"><Tag>Visited July 2026</Tag></span>}
+                </h3>
+                <p class="mt-1 leading-relaxed" style="color:var(--text-soft)">{x.note}</p>
+                <ul class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm" style="color:var(--accent)">
+                  {bottles.filter((b) => b.data.producer === x.producer).map((b) => (
+                    <li><a class="underline underline-offset-4 decoration-1 hover:decoration-2" href={`/cellar/${b.id}/`}>{b.data.name}</a></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </li>
+      ))}
+    </ul>
+    <div class="mt-10 flex flex-wrap gap-3">
+      <Button href="/cellar/" arrow>All bottles</Button>
+      <Button href="/travel/" variant="outline">Travel</Button>
+    </div>
+  </Container>
+</BaseLayout>

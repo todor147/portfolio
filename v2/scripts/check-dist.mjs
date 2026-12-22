@@ -112,6 +112,9 @@ for (const f of htmlFiles) {
     }
   }
 
+  // Drafts carry data-draft and must never be built
+  if (/\sdata-draft[\s=>]/.test(html)) add('draft content', 'error', page);
+
   // JSON-LD
   const ldRe = /<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
   let lm;
@@ -223,6 +226,7 @@ const order = [
   ['no trailing slash', 'error'],
   ['EXIF GPS', 'error'],
   ['bad JSON-LD', 'error'],
+  ['draft content', 'error'],
   ['sitemap forbidden', 'error'],
   ['CSP _headers', 'error'],
   ['CSP inline script hash', 'error'],

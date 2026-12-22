@@ -99,6 +99,16 @@ export const ROUTES = {
     search: { note: "Bottles I own and have tasted", extra: "wine bottles collection" },
     og: { slug: "cellar", title: "Cellar", description: "A personal inventory of wine and spirits" },
   },
+  travel: {
+    href: "/travel/", label: "Travel", note: "A trip around Bulgaria, on a map",
+    search: { note: "A trip around Bulgaria, on a map", extra: "trip holiday route map bulgaria" },
+    og: { slug: "travel", title: "Travel", description: "A trip around Bulgaria, drawn on a map" },
+  },
+  wineMap: {
+    href: "/wine-map/", label: "Wine map", note: "Bulgarian producers in my cellar",
+    search: { title: "Bulgarian wine map", note: "Producers in my cellar, and the ones I visited", extra: "winery wineries bulgaria vineyard" },
+    og: { slug: "wine-map", title: "Bulgarian wine map", description: "The Bulgarian producers in my cellar" },
+  },
   transcript: {
     href: "/transcript/", label: "Transcript", note: "Full BSc academic record",
     search: { note: "University grades & results", extra: "grades results marks degree university" },
@@ -129,14 +139,14 @@ export const pick = (keys: readonly RouteKey[]): Route[] => keys.map((k) => ROUT
 /** Desktop nav: always-visible links, then the "More" dropdown. */
 export const NAV = {
   primary: ["about", "experience", "projects", "cv", "sommelier", "water", "language"],
-  more: ["certifications", "gallery", "cellar", "transcript", "now", "uses"],
+  more: ["travel", "certifications", "gallery", "cellar", "wineMap", "transcript", "now", "uses"],
 } as const satisfies Record<string, readonly RouteKey[]>;
 
 /** Footer link columns, in display order. */
 export const FOOTER = {
   pages: ["about", "experience", "projects", "cv", "certifications", "transcript", "contact"],
   trades: ["sommelier", "water", "language"],
-  explore: ["gallery", "cellar", "now", "uses"],
+  explore: ["travel", "gallery", "cellar", "wineMap", "now", "uses"],
 } as const satisfies Record<string, readonly RouteKey[]>;
 
 /** Page entries in the command palette, in display order (certifications and cv sit between the two lists). */
@@ -144,7 +154,7 @@ export const SEARCH_PAGES_BEFORE_CV = [
   "home", "about", "experience", "projects",
 ] as const satisfies readonly RouteKey[];
 export const SEARCH_PAGES_AFTER_CV = [
-  "transcript", "cellar", "sommelier", "water", "language", "gallery", "now", "uses", "contact",
+  "travel", "transcript", "cellar", "wineMap", "sommelier", "water", "language", "gallery", "now", "uses", "contact",
 ] as const satisfies readonly RouteKey[];
 
 /** Suggestions on the 404 page (labels differ from nav on purpose). */

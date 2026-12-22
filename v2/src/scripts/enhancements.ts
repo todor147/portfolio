@@ -84,6 +84,8 @@ function initSmoothAnchors() {
       const target = document.getElementById(id);
       if (!target) return;
       e.preventDefault();
+      // Move focus as a normal fragment link would, without a second jump.
+      if (target.hasAttribute("tabindex")) target.focus({ preventScroll: true });
       target.scrollIntoView({
         behavior: prefersReducedMotion() ? "auto" : "smooth",
         block: "start",

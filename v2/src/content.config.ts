@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
+import { existsSync } from "node:fs";
 
 const yearMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/); // YYYY-MM
 
@@ -59,6 +60,8 @@ const projects = defineCollection({
     stack: z.array(z.string()),
     githubUrl: z.string().url().optional(),
     liveUrl: z.string().url().optional(),
+    // Short note shown under the live link.
+    liveNote: z.string().optional(),
     featured: z.boolean().default(false),
     order: z.number().default(100),
     problem: z.string().optional(),
@@ -186,7 +189,63 @@ const cellar = defineCollection({
   }),
 });
 
+const isoDate = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/);
+// Set by astro.config.mjs in `astro dev` only.
+const localTravel = process.env.LOCAL_CONTENT === "1" && existsSync(".local-reference/travel");
+
+const travel = defineCollection({
+  loader: glob({
+    base: ".",
+    pattern: ["src/content/travel/*.md", ...(localTravel ? [".local-reference/travel/*.md"] : [])],
+    generateId: ({ entry }) => entry.split("/").at(-1)!.replace(/\.md$/, ""),
+  }),
+  schema: z.object({
+    title: z.string(),
+    start: isoDate,
+    end: isoDate,
+    summary: z.string(),
+    description: z.string().max(160),
+    draft: z.boolean().default(false),
+    mapDescription: z.string(),
+    // Places on the map, by key. `route` and stops refer to these keys.
+    places: z.record(
+      z.string(),
+      z.object({
+        name: z.string(),
+        lat: z.number().min(41.2).max(44.3),
+        lon: z.number().min(22.3).max(28.7),
+        label: z.enum(["always", "wide", "none"]).default("wide"),
+        side: z.enum(["left", "right", "above", "below"]).default("right"),
+        dot: z.boolean().default(true),
+      }),
+    ),
+    route: z.array(z.object({ to: z.string(), by: z.enum(["road", "train", "flight"]).default("road") })),
+    parts: z.array(
+      z.object({
+        title: z.string(),
+        start: isoDate,
+        end: isoDate,
+        intro: z.string(),
+        stops: z.array(
+          z.object({
+            name: z.string(),
+            text: z.string(),
+            status: z.enum(["planned", "done", "skipped", "changed"]).default("done"),
+            // Lesson id in the Handbook, for example "m18l8".
+            handbook: z.string().regex(/^m\d+l\d+$/).optional(),
+            // Exact `producer` value from the cellar collection.
+            producer: z.string().optional(),
+          }),
+        ),
+      }),
+    ),
+    // Files in public/assets/. The page is complete without any.
+    photos: z.array(z.object({ src: z.string(), alt: z.string(), caption: z.string().optional() })).default([]),
+  }),
+});
+
 export const collections = {
+  travel,
   experience,
   certifications,
   projects,

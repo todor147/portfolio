@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Container from "../../components/Container.astro";
+import SectionHeader from "../../components/SectionHeader.astro";
+import Card from "../../components/Card.astro";
+import Tag from "../../components/Tag.astro";
+import BulgariaMap from "../../components/BulgariaMap.astro";
+import { formatTripDates, getTrips, routeLines } from "../../lib/travel";
+
+const trips = await getTrips();
+const single = trips.length === 1;
+---
+
+<BaseLayout title="Travel — Todor Aleksandrov" description="A trip around Bulgaria, with a route map, wineries and links to the history behind the places.">
+  <Container size="wide" class="pt-(--spacing-page) pb-(--spacing-section)">
+    <SectionHeader level={1} compact rule eyebrow="Travel" title="Around Bulgaria" subtitle="Where I went, drawn on a map, with links to the history and the wine." />
+    <ul class:list={["mt-10 grid gap-6", !single && "lg:grid-cols-2"]}>
+      {trips.map((trip) => (
+        <li>
+          <Card href={`/travel/${trip.id}/`} hover padding="lg" class={single ? "group h-full lg:grid lg:grid-cols-2 lg:gap-12 lg:items-center" : "group h-full"}>
+            <BulgariaMap
+              id={`map-${trip.id}`}
+              title={`Route of ${trip.data.title}`}
+              description={trip.data.mapDescription}
+              points={Object.values(trip.data.places).filter((p) => p.label === "always")}
+              lines={routeLines(trip)}
+            />
+            <div class:list={["mt-6", single && "lg:mt-0"]}>
+              {trip.data.draft && <p class="mb-3" data-draft><Tag>Draft</Tag></p>}
+              <p class="eyebrow">{formatTripDates(trip.data.start, trip.data.end)}</p>
+              <h2 class="font-display text-3xl tracking-[-0.02em] mt-3 group-hover:text-(--accent) transition-colors">{trip.data.title}</h2>
+              <p class="mt-3 leading-relaxed" style="color:var(--text-soft)">{trip.data.summary}</p>
+              <p class="mt-5 text-sm font-medium" style="color:var(--accent)">See the route <span aria-hidden="true">→</span></p>
+            </div>
+          </Card>
+        </li>
+      ))}
+    </ul>
+    <Card href="/wine-map/" hover variant="outline" class="group mt-6">
+      <h2 class="font-display text-2xl tracking-[-0.01em] group-hover:text-(--accent) transition-colors">Bulgarian wine map</h2>
+      <p class="mt-2" style="color:var(--text-soft)">The Bulgarian producers in my cellar, and which ones I have visited.</p>
+    </Card>
+  </Container>
+</BaseLayout>

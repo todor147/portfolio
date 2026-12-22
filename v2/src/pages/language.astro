@@ -148,7 +148,7 @@ const journey = [
     <ol class="mt-12 grid gap-5 md:grid-cols-3">
       {journey.map((step, i) => (
         <li>
-          <Card variant="surface" padding="lg" class="h-full flex flex-col">
+          <Card variant="surface" padding="none" class="p-5 sm:p-10 h-full flex flex-col">
             <p class="eyebrow" style="color: var(--accent)">
               {String(i + 1).padStart(2, "0")} · {step.year}
             </p>
@@ -176,7 +176,7 @@ const journey = [
     />
     <div class="mt-10 grid gap-5 lg:grid-cols-[1fr_1fr_1fr]">
       {langCerts.map((cert) => (
-        <Card variant="outline" padding="lg">
+        <Card variant="outline" padding="none" class="p-5 sm:p-10">
           <p class="eyebrow">Certified</p>
           <h3 class="font-display text-xl tracking-[-0.01em] mt-2 leading-tight">
             {cert.data.title}
@@ -189,7 +189,7 @@ const journey = [
           </p>
         </Card>
       ))}
-      <Card variant="subtle" padding="lg">
+      <Card variant="subtle" padding="none" class="p-5 sm:p-10">
         <p class="eyebrow">Native</p>
         <h3 class="font-display text-xl tracking-[-0.01em] mt-2 leading-tight">
           Bulgarian

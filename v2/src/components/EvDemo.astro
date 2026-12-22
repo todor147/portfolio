@@ -1,0 +1,105 @@
+---
+import { DEFAULTS, plan, SAMPLE_CHARGERS, SAMPLE_LEGS, VEHICLE } from "../lib/ev-model";
+import { describePlan } from "../lib/ev-demo-view";
+
+const result = describePlan(plan(DEFAULTS, SAMPLE_LEGS, SAMPLE_CHARGERS));
+const totalKm = SAMPLE_LEGS.reduce((n, l) => n + l.km, 0);
+const controls = [
+  { id: "ev-battery", label: "Battery size", min: 40, max: 100, step: 5, value: DEFAULTS.batteryKwh, unit: " kWh" },
+  { id: "ev-soc", label: "Charge at the start", min: 20, max: 100, step: 5, value: DEFAULTS.startSoc, unit: "%" },
+  { id: "ev-temp", label: "Outside temperature", min: -10, max: 35, step: 1, value: DEFAULTS.temperatureC, unit: " °C" },
+];
+const at = (km: number) => 20 + (km / totalKm) * 560;
+---
+
+<section id="ev-demo" tabindex="-1" aria-labelledby="ev-demo-title" class="rounded-[2rem] border p-6 sm:p-10 scroll-mt-24" style="background:var(--surface); border-color: color-mix(in oklab, var(--text) 10%, transparent);">
+  <p class="eyebrow">Browser demo</p>
+  <h2 id="ev-demo-title" class="font-display tracking-[-0.02em] text-(length:--text-h3) mt-2">Where would it stop to charge?</h2>
+  <p class="mt-3 leading-relaxed" style="color:var(--text-soft)">
+    A simplified version of the app's model, running on sample data. The {totalKm} km route and its four chargers are made up, and nothing is sent anywhere.
+  </p>
+
+  <noscript><p class="mt-4 text-sm">The sliders need JavaScript. The plan below is for the starting values: {DEFAULTS.batteryKwh} kWh, {DEFAULTS.startSoc}% and {DEFAULTS.temperatureC} °C.</p></noscript>
+  <form id="ev-form" class="ev-controls mt-6 gap-5 sm:grid-cols-3" aria-label="Trip settings">
+    {controls.map((c) => (
+      <div>
+        <div class="flex justify-between gap-3 text-sm">
+          <label for={c.id}>{c.label}</label>
+          <output for={c.id} class="font-medium tabular-nums whitespace-nowrap">{c.value}{c.unit}</output>
+        </div>
+        <input type="range" id={c.id} min={c.min} max={c.max} step={c.step} value={c.value} data-unit={c.unit} aria-valuetext={`${c.value}${c.unit}`} class="mt-2 w-full h-8" style="accent-color: var(--accent);" />
+      </div>
+    ))}
+  </form>
+
+  <svg viewBox="0 0 600 64" class="mt-6 block w-full h-auto" aria-hidden="true">
+    <line x1="20" y1="32" x2="580" y2="32" stroke="var(--text-soft)" stroke-width="3" stroke-linecap="round" />
+    <circle cx="20" cy="32" r="7" fill="var(--text)" />
+    <circle cx="580" cy="32" r="7" fill="var(--text)" />
+    {SAMPLE_CHARGERS.map((c) => (
+      <circle data-charger={c.name} class:list={["ev-charger", result.names.includes(c.name) && "used"]} cx={at(c.at * 10)} cy="32" r="10" />
+    ))}
+  </svg>
+
+  <p id="ev-summary" class="mt-4 font-display text-xl leading-snug">{result.summary}</p>
+  <ol id="ev-stops" class="mt-4 space-y-2 leading-relaxed" style="color:var(--text-soft)">
+    {result.stops.map((s) => <li>{s}</li>)}
+  </ol>
+  <p id="ev-status" role="status" class="sr-only"></p>
+
+  <details class="mt-6 text-sm">
+    <summary class="cursor-pointer min-h-10 inline-flex items-center font-medium" style="color:var(--accent)">What is simplified</summary>
+    <div class="mt-2 space-y-3 leading-relaxed" style="color:var(--text-soft)">
+      <p>The energy use and charging formulas are the ones in the Android app: speed, slope, temperature and heating for energy use, and slower charging in the cold and above 80%. The car is fixed at {VEHICLE.baseWhPerKm} Wh/km and {VEHICLE.maxChargeKw} kW, and the plan never goes below {VEHICLE.reserve}%.</p>
+      <p>The demo only looks for the fastest plan. It has no live chargers, traffic, weather, prices or real roads, so don't plan a real trip with it.</p>
+    </div>
+  </details>
+</section>
+
+<style>
+  .ev-controls { display: none; }
+  :global(html.js) .ev-controls { display: grid; }
+  .ev-charger { fill: var(--bg); stroke: var(--text-soft); stroke-width: 3; }
+  .ev-charger.used { fill: var(--accent); stroke: var(--accent); }
+</style>
+
+<script>
+  import { plan, SAMPLE_CHARGERS, SAMPLE_LEGS } from "../lib/ev-model";
+  import { describePlan } from "../lib/ev-demo-view";
+
+  const form = document.getElementById("ev-form") as HTMLFormElement | null;
+  const input = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const summary = document.getElementById("ev-summary");
+  const stops = document.getElementById("ev-stops");
+  const status = document.getElementById("ev-status");
+  let timer = 0;
+
+  function update(announce: boolean) {
+    for (const el of form!.querySelectorAll<HTMLInputElement>("input")) {
+      const text = `${el.value}${el.dataset.unit}`;
+      el.setAttribute("aria-valuetext", text);
+      const out = form!.querySelector(`output[for="${el.id}"]`);
+      if (out) out.textContent = text;
+    }
+    const result = describePlan(
+      plan(
+        { batteryKwh: input("ev-battery").valueAsNumber, startSoc: input("ev-soc").valueAsNumber, temperatureC: input("ev-temp").valueAsNumber },
+        SAMPLE_LEGS,
+        SAMPLE_CHARGERS,
+      ),
+    );
+    if (summary) summary.textContent = result.summary;
+    stops?.replaceChildren(...result.stops.map((s) => Object.assign(document.createElement("li"), { textContent: s })));
+    document.querySelectorAll<SVGElement>("[data-charger]").forEach((c) => c.classList.toggle("used", result.names.includes(c.dataset.charger ?? "")));
+    if (announce) {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => { if (status) status.textContent = result.summary; }, 500);
+    }
+  }
+
+  if (form) {
+    form.addEventListener("submit", (e) => e.preventDefault());
+    form.addEventListener("input", () => update(true));
+    update(false); // the browser may have restored slider positions
+  }
+</script>

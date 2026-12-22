@@ -29,6 +29,8 @@ const counts = categoryOrder.map((cat) => ({
   count: phrases.filter((p) => p.data.category === cat).length,
 }));
 
+const firstCategory = categoryOrder[0];
+
 const sorted = phrases.sort((a, b) => {
   const catDiff =
     categoryOrder.indexOf(a.data.category as Cat) -
@@ -40,7 +42,8 @@ const sorted = phrases.sort((a, b) => {
 
 <section
   id="phrase-finder"
-  class="relative overflow-hidden rounded-[2rem] p-8 md:p-12 lg:p-14"
+  tabindex="-1"
+  class="relative overflow-hidden rounded-[2rem] px-4 py-7 sm:p-8 md:p-12 lg:p-14"
   style="
     background: linear-gradient(160deg, #1F1A2E 0%, #3A2945 100%);
     color: #F5F0E8;
@@ -70,18 +73,28 @@ const sorted = phrases.sort((a, b) => {
       Useful phrases I'd actually teach someone on their first trip — with Cyrillic, Latin transliteration, and a phonetic guide for English speakers.
     </p>
 
-    <!-- Filter pills -->
+    <!-- Search and filter pills (need JavaScript; without it every phrase is listed) -->
+    <div class="phrase-controls mt-8 max-w-md">
+      <label for="phrase-search" class="block text-sm mb-2">Search all phrases</label>
+      <input
+        id="phrase-search"
+        type="search"
+        autocomplete="off"
+        class="w-full min-h-11 px-4 rounded-xl text-base border bg-transparent"
+        style="border-color: rgba(245, 240, 232, 0.5); color: #FFFFFF;"
+      />
+    </div>
     <div
-      class="mt-8 flex flex-wrap items-center gap-2"
+      class="phrase-controls mt-4 flex flex-wrap items-center gap-2"
       role="group"
       aria-label="Filter phrases by category"
     >
       <button
         type="button"
-        aria-pressed="true"
-        class="phrase-cat-btn active inline-flex items-center min-h-10 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide uppercase border transition-all"
+        aria-pressed="false"
+        class="phrase-cat-btn inline-flex items-center min-h-10 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide uppercase border transition-all"
         data-category="all"
-        style="border-color: #C4A6D4; background: #C4A6D4; color: #1F1A2E;"
+        style="border-color: rgba(196, 166, 212, 0.35); color: rgba(245, 240, 232, 0.75);"
       >
         All <span class="font-mono ml-1">{phrases.length}</span>
       </button>
@@ -90,8 +103,10 @@ const sorted = phrases.sort((a, b) => {
           type="button"
           class="phrase-cat-btn inline-flex items-center min-h-10 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide uppercase border transition-all"
           data-category={cat.id}
-          aria-pressed="false"
-          style="border-color: rgba(196, 166, 212, 0.35); color: rgba(245, 240, 232, 0.75);"
+          aria-pressed={cat.id === firstCategory ? "true" : "false"}
+          style={cat.id === firstCategory
+            ? "border-color: #C4A6D4; background: #C4A6D4; color: #1F1A2E;"
+            : "border-color: rgba(196, 166, 212, 0.35); color: rgba(245, 240, 232, 0.75);"}
         >
           {cat.label} <span class="font-mono ml-1">{cat.count}</span>
         </button>
@@ -102,8 +117,12 @@ const sorted = phrases.sort((a, b) => {
     <div id="phrase-grid" class="mt-8 grid gap-3 sm:grid-cols-2">
       {sorted.map((p) => (
         <article
-          class="phrase-card rounded-2xl p-5"
+          id={`phrase-${p.id}`}
+          tabindex="-1"
+          class="phrase-card rounded-2xl p-5 scroll-mt-24"
           data-category={p.data.category}
+          data-first={p.data.category === firstCategory ? "" : undefined}
+          data-search={[p.data.english, p.data.bulgarian, p.data.cyrillic, p.data.pronunciation, p.data.note ?? ""].join(" ").toLowerCase()}
           style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1);"
         >
           <div class="flex items-start justify-between gap-2">
@@ -144,26 +163,51 @@ const sorted = phrases.sort((a, b) => {
       ))}
     </div>
 
+    <p id="phrase-count" role="status" class="sr-only"></p>
     <p
       id="phrase-empty"
       hidden
-      role="status"
       class="mt-6 text-center text-sm"
       style="color: rgba(245, 240, 232, 0.78);"
     >
-      No phrases in this category.
+      No phrases match that search.
     </p>
   </div>
 </section>
 
+<style>
+  .phrase-controls { display: none; }
+  :global(html.js) .phrase-controls { display: block; }
+  :global(html.js) .phrase-controls.flex { display: flex; }
+  /* First paint: one category, so the page does not jump when the script starts. */
+  :global(html.js) #phrase-grid:not([data-ready]) .phrase-card:not([data-first]) { display: none; }
+</style>
+
 <script>
   import { initChipGroup } from "../scripts/filter-chips";
 
-  const buttons = document.querySelectorAll<HTMLButtonElement>(".phrase-cat-btn");
-  const cards = document.querySelectorAll<HTMLElement>(".phrase-card");
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>(".phrase-cat-btn")];
+  const cards = [...document.querySelectorAll<HTMLElement>(".phrase-card")];
+  const grid = document.getElementById("phrase-grid");
+  const search = document.getElementById("phrase-search") as HTMLInputElement | null;
   const empty = document.getElementById("phrase-empty");
+  const count = document.getElementById("phrase-count");
+  let category = buttons.find((b) => b.getAttribute("aria-pressed") === "true")?.dataset.category ?? "all";
 
-  initChipGroup(buttons, {
+  function update(announce = true) {
+    // A search looks through every category.
+    const q = search?.value.trim().toLowerCase() ?? "";
+    let shown = 0;
+    for (const card of cards) {
+      const visible = q ? (card.dataset.search ?? "").includes(q) : category === "all" || card.dataset.category === category;
+      card.hidden = !visible;
+      if (visible) shown++;
+    }
+    if (empty) empty.hidden = shown > 0;
+    if (count && announce) count.textContent = `${shown} ${shown === 1 ? "phrase" : "phrases"} shown`;
+  }
+
+  const chips = initChipGroup(buttons, {
     activeStyle: { "border-color": "#C4A6D4", background: "#C4A6D4", color: "#1F1A2E" },
     inactiveStyle: {
       "border-color": "rgba(196, 166, 212, 0.35)",
@@ -171,14 +215,28 @@ const sorted = phrases.sort((a, b) => {
       color: "rgba(245, 240, 232, 0.75)",
     },
     onChange(btn) {
-      const cat = btn.dataset.category ?? "all";
-      let anyVisible = false;
-      cards.forEach((card) => {
-        const visible = cat === "all" || card.dataset.category === cat;
-        card.hidden = !visible;
-        if (visible) anyVisible = true;
-      });
-      if (empty) empty.hidden = anyVisible;
+      category = btn.dataset.category ?? "all";
+      if (search) search.value = "";
+      update();
     },
   });
+  search?.addEventListener("input", () => update());
+
+  /** Links to one phrase (from the site search) open its category first. */
+  function openFromHash() {
+    const card = cards.find((c) => `#${c.id}` === location.hash);
+    if (!card) return;
+    const btn = buttons.find((b) => b.dataset.category === card.dataset.category);
+    if (btn) chips.select(btn);
+    category = card.dataset.category ?? "all";
+    if (search) search.value = "";
+    update(false);
+    card.focus({ preventScroll: true });
+    card.scrollIntoView({ block: "center", behavior: "instant" });
+  }
+
+  update(false);
+  grid?.setAttribute("data-ready", "");
+  openFromHash();
+  window.addEventListener("hashchange", openFromHash);
 </script>

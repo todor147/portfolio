@@ -88,7 +88,7 @@ const contactLinks = [
         <div class="cv-entry">
           <div class="flex flex-wrap items-baseline justify-between gap-x-4">
             <h3 class="font-display text-lg tracking-[-0.01em]">{r.title}</h3>
-            <span class="text-sm whitespace-nowrap" style="color: var(--text-soft)">
+            <span class="text-sm sm:whitespace-nowrap print:whitespace-nowrap" style="color: var(--text-soft)">
               {formatPeriods(r.periods)}
             </span>
           </div>
@@ -133,7 +133,7 @@ const contactLinks = [
         <div class="cv-entry">
           <div class="flex flex-wrap items-baseline justify-between gap-x-4">
             <h3 class="font-display text-lg tracking-[-0.01em]">{e.data.degree}</h3>
-            <span class="text-sm whitespace-nowrap" style="color: var(--text-soft)">
+            <span class="text-sm sm:whitespace-nowrap print:whitespace-nowrap" style="color: var(--text-soft)">
               {formatCvRange(e.data.start, e.data.end, e.data.status === "current")}
             </span>
           </div>
@@ -165,7 +165,7 @@ const contactLinks = [
         {certs.map((c) => (
           <li class="flex flex-wrap items-baseline justify-between gap-x-4">
             <span style="color: var(--text)">{c.data.title}</span>
-            <span class="whitespace-nowrap" style="color: var(--text-soft)">{c.data.issuer}</span>
+            <span class="sm:whitespace-nowrap print:whitespace-nowrap" style="color: var(--text-soft)">{c.data.issuer}</span>
           </li>
         ))}
       </ul>
@@ -187,7 +187,7 @@ const contactLinks = [
           <div class="cv-entry">
             <div class="flex flex-wrap items-baseline justify-between gap-x-4">
               <h3 class="text-sm font-medium" style="color: var(--text)">{vv.data.title}</h3>
-              <span class="text-sm whitespace-nowrap" style="color: var(--text-soft)">
+              <span class="text-sm sm:whitespace-nowrap print:whitespace-nowrap" style="color: var(--text-soft)">
                 {formatCvRange(vv.data.start, vv.data.end, !vv.data.end)}
               </span>
             </div>
@@ -206,7 +206,7 @@ const contactLinks = [
         {achievements.map((a) => (
           <li class="flex flex-wrap items-baseline justify-between gap-x-4">
             <span style="color: var(--text)">{a.data.title}</span>
-            <span class="whitespace-nowrap" style="color: var(--text-soft)">{a.data.issuer}</span>
+            <span class="sm:whitespace-nowrap print:whitespace-nowrap" style="color: var(--text-soft)">{a.data.issuer}</span>
           </li>
         ))}
       </ul>

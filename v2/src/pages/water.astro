@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Container from "../components/Container.astro";
 import SectionHeader from "../components/SectionHeader.astro";
+import ShowMore from "../components/ShowMore.astro";
 import Card from "../components/Card.astro";
 import Button from "../components/Button.astro";
 import EmergencyScenarios from "../components/EmergencyScenarios.astro";
@@ -157,7 +158,7 @@ const stats = [
       title="Pool → beach → instructor"
       subtitle="The steps that turned a summer job into a discipline."
     />
-    <ol class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <ol id="water-path" data-more="2" class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {journey.map((step, i) => (
         <li>
           <Card variant="surface" padding="none" class="h-full flex flex-col">
@@ -188,6 +189,7 @@ const stats = [
         </li>
       ))}
     </ol>
+    <ShowMore for="water-path" total={journey.length} first={2} noun="steps" />
   </Container>
 
   <!-- CAMP MOMENT -->
@@ -261,7 +263,7 @@ const stats = [
       title={`${safetyCerts.length} certifications, ${issuerWord} issuing bodies`}
       subtitle={`PHECC, RLSS UK, Swim Ireland, Water Safety Ireland and Irish Red Cross. ${currencyNote}`}
     />
-    <div class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    <div id="water-certs" data-more="4" class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {safetyCerts.map((cert) => (
         <Card variant="outline" padding="md" class="flex gap-4 items-start">
           {cert.data.icon && (
@@ -287,6 +289,7 @@ const stats = [
         </Card>
       ))}
     </div>
+    <ShowMore for="water-certs" total={safetyCerts.length} first={4} noun="certifications" />
   </Container>
 
   <!-- THE TOOL -->

@@ -37,7 +37,7 @@ const lastModified = gitLastModified();
  * @param {string} pathname
  */
 function sourceFor(pathname) {
-  const m = pathname.match(/^\/(projects|cellar)\/([^/]+)\/$/);
+  const m = pathname.match(/^\/(projects|cellar|travel)\/([^/]+)\/$/);
   if (m) return `src/content/${m[1]}/${m[2]}.md`;
   const name = pathname.replace(/^\/|\/$/g, '');
   if (!name) return 'src/pages/index.astro';
@@ -51,6 +51,15 @@ export default defineConfig({
   // Astro 7 defaults to 'jsx' (drops whitespace between inline elements); keep v6 behaviour.
   compressHTML: true,
   integrations: [
+    {
+      // `astro dev` may read extra entries from the git-ignored .local-reference/ folder. Builds never do.
+      name: 'local-content',
+      hooks: {
+        'astro:config:setup': ({ command }) => {
+          process.env.LOCAL_CONTENT = command === 'dev' ? '1' : '';
+        },
+      },
+    },
     sitemap({
       filter: (page) => {
         const { pathname } = new URL(page);

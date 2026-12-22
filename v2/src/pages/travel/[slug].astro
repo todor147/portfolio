@@ -1,0 +1,142 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Container from "../../components/Container.astro";
+import SectionHeader from "../../components/SectionHeader.astro";
+import BulgariaMap from "../../components/BulgariaMap.astro";
+import Picture from "../../components/Picture.astro";
+import Button from "../../components/Button.astro";
+import Tag from "../../components/Tag.astro";
+import { breadcrumbs } from "../../lib/structured-data";
+import { SITE } from "../../lib/site";
+import {
+  chapterHref, formatTripDates, getTrips, HANDBOOK_CHAPTERS, routeLines, tripDays, visibleStops, type Trip,
+} from "../../lib/travel";
+
+export async function getStaticPaths() {
+  return (await getTrips()).map((trip) => ({ params: { slug: trip.id }, props: { trip } }));
+}
+
+const { trip } = Astro.props as { trip: Trip };
+const { data } = trip;
+const cellar = await getCollection("cellar");
+const bottleOf = (producer?: string) => {
+  if (!producer) return undefined;
+  const bottle = cellar.filter((b) => b.data.producer === producer).sort((a, b) => a.data.order - b.data.order)[0];
+  if (!bottle) throw new Error(`${trip.id}: no cellar bottle by "${producer}"`);
+  return bottle;
+};
+
+const parts = data.parts.map((part) => ({ ...part, stops: visibleStops(trip, part.stops) }));
+const stopCount = parts.reduce((n, p) => n + p.stops.length, 0);
+const wineries = new Set(parts.flatMap((p) => p.stops.map((s) => s.producer)).filter(Boolean)).size;
+const facts = [
+  { value: tripDays(data.start, data.end), label: "days" },
+  { value: stopCount, label: "stops" },
+  { value: wineries, label: "wine visits" },
+].filter((f) => f.value > 0);
+const mapPoints = Object.values(data.places).filter((p) => p.dot);
+const modes = new Set(data.route.slice(1).map((r) => r.by));
+const others = [...modes].filter((m) => m !== "road");
+const statusLabel = { planned: "Planned", done: "Done", skipped: "Skipped", changed: "Changed" };
+for (const { handbook } of parts.flatMap((p) => p.stops)) {
+  if (handbook && !HANDBOOK_CHAPTERS[handbook]) throw new Error(`${trip.id}: unknown Handbook lesson "${handbook}"`);
+}
+const linkClass = "underline underline-offset-4 decoration-1 hover:decoration-2";
+const ld = breadcrumbs(
+  [
+    { name: "Home", path: "/" },
+    { name: "Travel", path: "/travel/" },
+    { name: data.title, path: `/travel/${trip.id}/` },
+  ],
+  Astro.site ?? SITE.url,
+);
+---
+
+<BaseLayout title={`${data.title} — Todor Aleksandrov`} description={data.description} ogType="article" structuredData={ld} noindex={data.draft}>
+  <Container size="wide" class="pt-(--spacing-page)">
+    <a href="/travel/" class="inline-flex items-center gap-2 text-sm tracking-wide hover:text-(--accent) transition-colors" style="color:var(--text-soft)">
+      <span aria-hidden="true">←</span> All trips
+    </a>
+    <header class="mt-8 max-w-3xl">
+      {data.draft && <p class="mb-4" data-draft><Tag>Draft</Tag></p>}
+      <p class="eyebrow">{formatTripDates(data.start, data.end)}</p>
+      <h1 class="font-display tracking-[-0.03em] mt-4 text-balance" style="font-size:clamp(2.75rem, 7vw, 5.5rem); line-height:1;">{data.title}</h1>
+      <p class="mt-6 text-lg md:text-xl leading-relaxed" style="color:var(--text-soft)">{data.summary}</p>
+    </header>
+    <dl class="mt-8 flex flex-wrap gap-x-12 gap-y-5 border-t pt-6" style="border-color: color-mix(in oklab, var(--text) 10%, transparent);">
+      {facts.map((f) => (
+        <div>
+          <dt class="text-xs tracking-[0.16em] uppercase" style="color: var(--text-soft)">{f.label}</dt>
+          <dd class="font-display text-4xl tracking-[-0.02em] mt-1" style="color: var(--accent)">{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </Container>
+
+  <Container size="wide" class="pt-10">
+    <figure>
+      <div class="mx-auto max-w-5xl">
+        <BulgariaMap id="route" title={`Route map: ${data.title}`} description={data.mapDescription} points={mapPoints} lines={routeLines(trip)} />
+      </div>
+      <figcaption class="mt-4 text-sm" style="color:var(--text-soft)">
+        Straight lines between stops, not the exact roads.{others.length > 0 && ` Dashed lines are the ${others.join(" and the ")}.`} Every stop is listed below.
+      </figcaption>
+    </figure>
+  </Container>
+
+  <Container size="wide" class="py-(--spacing-section) space-y-(--spacing-section)">
+    {parts.map((part, i) => (
+      <section aria-labelledby={`part-${i + 1}`} class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
+        <div>
+          <p class="eyebrow">Part {i + 1} · {formatTripDates(part.start, part.end, false)}</p>
+          <h2 id={`part-${i + 1}`} class="font-display tracking-[-0.02em] text-(length:--text-h2) leading-[1.1] mt-3">{part.title}</h2>
+          <p class="mt-4 leading-relaxed" style="color:var(--text-soft)">{part.intro}</p>
+        </div>
+        <ul class="border-t" style="border-color: color-mix(in oklab, var(--text) 12%, transparent);">
+          {part.stops.map((stop) => {
+            const bottle = bottleOf(stop.producer);
+            return (
+              <li class="py-4 border-b" style="border-color: color-mix(in oklab, var(--text) 12%, transparent);">
+                <h3 class="font-display text-xl tracking-[-0.01em]">
+                  {stop.name}
+                  {data.draft && <span class="ml-2 align-middle"><Tag>{statusLabel[stop.status]}</Tag></span>}
+                </h3>
+                <p class="mt-1 leading-relaxed" style="color:var(--text-soft)">{stop.text}</p>
+                {(stop.handbook || bottle) && (
+                  <p class="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-sm" style="color:var(--accent)">
+                    {stop.handbook && (
+                      <a class={linkClass} href={chapterHref(stop.handbook)} target="_blank" rel="noopener noreferrer">
+                        The history: {HANDBOOK_CHAPTERS[stop.handbook]}
+                      </a>
+                    )}
+                    {bottle && <a class={linkClass} href={`/cellar/${bottle.id}/`}>In the cellar: {bottle.data.name}</a>}
+                  </p>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </Container>
+
+  {data.photos.length > 0 && (
+    <Container size="wide" class="pb-(--spacing-section)">
+      <SectionHeader title="Photos" />
+      <div class="mt-8 grid gap-4 grid-cols-2 lg:grid-cols-3">
+        {data.photos.map((p) => (
+          <figure>
+            <Picture src={p.src} alt={p.alt} class="w-full aspect-[4/3] object-cover rounded-2xl" sizes="(min-width: 1024px) 400px, 50vw" />
+            {p.caption && <figcaption class="mt-2 text-sm" style="color:var(--text-soft)">{p.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    </Container>
+  )}
+
+  <Container size="wide" class="pb-(--spacing-section) flex flex-wrap gap-3">
+    <Button href="/wine-map/" arrow>Bulgarian wine map</Button>
+    <Button href="/projects/bulgarian-handbook/" variant="outline">About the Handbook</Button>
+  </Container>
+</BaseLayout>

@@ -5,6 +5,7 @@
  */
 import { getCollection } from "astro:content";
 import { cvVariants, CV_PDFS } from "./cv";
+import { getTrips, visibleStops } from "./travel";
 import { MAILTO, ROUTES, SEARCH_PAGES_AFTER_CV, SEARCH_PAGES_BEFORE_CV, SITE, type Route, type RouteKey } from "./site";
 
 export interface SearchItem {
@@ -105,6 +106,12 @@ export async function buildSearchIndex(): Promise<SearchItem[]> {
     ),
   );
 
+  (await getTrips()).filter((t) => !t.data.draft).forEach((t) =>
+    items.push(
+      item("Trip", t.data.title, t.data.summary, `/travel/${t.id}/`, ...t.data.parts.flatMap((p) => visibleStops(t, p.stops).map((s) => s.name))),
+    ),
+  );
+
   scenarios.forEach((s) =>
     items.push(item("Scenario", s.data.title, s.data.severity, "/water/#scenarios-tool", s.data.skills.join(" "))),
   );
@@ -115,7 +122,7 @@ export async function buildSearchIndex(): Promise<SearchItem[]> {
         "Phrase",
         p.data.english,
         `${p.data.cyrillic} · ${p.data.pronunciation}`,
-        "/language/#phrase-finder",
+        `/language/#phrase-${p.id}`,
         p.data.bulgarian,
         p.data.category,
       ),

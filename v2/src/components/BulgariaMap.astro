@@ -1,0 +1,94 @@
+---
+import { BULGARIA_OUTLINE, MAP_VIEWBOX, project } from "../lib/bulgaria-map";
+
+export interface MapPoint {
+  name: string;
+  lat: number;
+  lon: number;
+  /** Text beside the dot: at every width, from 640px up, or never. */
+  label?: "always" | "wide" | "none";
+  side?: "left" | "right" | "above" | "below";
+  /** Filled dot (default) or an outlined one. */
+  filled?: boolean;
+}
+export interface MapLine {
+  points: { lat: number; lon: number }[];
+  dashed?: boolean;
+}
+interface Props {
+  id: string;
+  title: string;
+  description: string;
+  points: MapPoint[];
+  lines?: MapLine[];
+}
+
+const { id, title, description, points, lines = [] } = Astro.props;
+const OFFSET = { left: [-12, 5], right: [12, 5], above: [0, -13], below: [0, 23] } as const;
+const ANCHOR = { left: "end", right: "start", above: "middle", below: "middle" } as const;
+const toPoints = (line: MapLine) =>
+  line.points.map((p) => project(p.lat, p.lon)).map(({ x, y }) => `${x},${y}`).join(" ");
+---
+
+<svg viewBox={MAP_VIEWBOX} role="img" aria-labelledby={`${id}-title ${id}-desc`} class="bg-map block w-full h-auto">
+  <title id={`${id}-title`}>{title}</title>
+  <desc id={`${id}-desc`}>{description}</desc>
+  <path class="land" d={BULGARIA_OUTLINE} />
+  <text class="sea" x="775" y="310" text-anchor="end">Black Sea</text>
+  {lines.map((line) => <polyline class:list={["route", line.dashed && "dashed"]} points={toPoints(line)} />)}
+  {points.map((p) => {
+    const { x, y } = project(p.lat, p.lon);
+    const side = p.side ?? "right";
+    const label = p.label ?? "wide";
+    return (
+      <g transform={`translate(${x} ${y})`} data-side={side}>
+        <circle r="5.5" class:list={["dot", p.filled === false && "open"]} />
+        {label !== "none" && (
+          <text class:list={["name", label === "wide" && "wide"]} x={OFFSET[side][0]} y={OFFSET[side][1]} text-anchor={ANCHOR[side]}>{p.name}</text>
+        )}
+      </g>
+    );
+  })}
+</svg>
+
+<style>
+  .bg-map { overflow: visible; }
+  .land {
+    fill: var(--surface);
+    stroke: color-mix(in oklab, var(--text) 35%, transparent);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+  .sea { font: italic 15px var(--font-display); fill: var(--text-soft); }
+  .route {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    opacity: 0.7;
+  }
+  .dashed { stroke-dasharray: 3 8; }
+  .dot { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
+  .dot.open { fill: var(--bg); stroke: var(--accent); stroke-width: 2.5; }
+  .name {
+    font: 500 14px var(--font-sans);
+    fill: var(--text);
+    paint-order: stroke;
+    stroke: var(--surface);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+  /* The map is drawn at under half size on phones: fewer, larger labels. */
+  @media (max-width: 639px) {
+    .wide, .sea { display: none; }
+    .name { font-size: 27px; stroke-width: 7px; }
+    .route { stroke-width: 4; }
+    .dashed { stroke-dasharray: 5 12; }
+    .dot { r: 9px; }
+    [data-side="right"] .name { transform: translate(5px, 4px); }
+    [data-side="left"] .name { transform: translate(-5px, 4px); }
+    [data-side="above"] .name { transform: translateY(-5px); }
+    [data-side="below"] .name { transform: translateY(14px); }
+  }
+</style>
