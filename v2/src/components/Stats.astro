@@ -12,7 +12,7 @@ function monthsBetween(startYm: string, endYm: string): number {
   return (ey - sy) * 12 + (em - sm);
 }
 
-/** Years spent in a category, to now if still active there, otherwise
+/** Years spent in a category — to now if still active there, otherwise
  * frozen at the last end date so a wrapped-up trade stops accruing time. */
 function categoryYears(category: string): number {
   const entries = experience.filter((e) => e.data.category === category);
@@ -29,14 +29,40 @@ function categoryYears(category: string): number {
 const hospitalityYears = categoryYears("hospitality");
 const softwareYears = categoryYears("software");
 const certCount = certifications.filter((c) => !isExpired(c.data.expires)).length;
+
+const stats = [
+  { value: softwareYears.toFixed(1), unit: "yrs", label: "in software", since: "since 2024" },
+  { value: hospitalityYears.toFixed(1), unit: "yrs", label: "in hospitality", since: "since 2022" },
+  { value: certCount.toString(), unit: "", label: "certifications", since: "across 5 areas" },
+  { value: "2", unit: "", label: "languages", since: "EN · BG" },
+];
 ---
 
-<section aria-label="In numbers" class="pt-(--spacing-section)">
+<section class="pt-(--spacing-section)" aria-label="Stats">
   <Container size="wide">
-    <div class="border-t border-(--rule) pt-8">
-      <p class="font-display text-(length:--text-h3) leading-[1.45] max-w-[60ch] tabular-nums">
-        {softwareYears.toFixed(1)} years in software, since 2024. {hospitalityYears.toFixed(1)} years in hospitality, since 2022. {certCount} current certifications across five areas. Two languages, English and Bulgarian.
-      </p>
+    <div
+      class="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 border rounded-3xl overflow-hidden"
+      style="
+        border-color: color-mix(in oklab, var(--text) 10%, transparent);
+        --tw-divide-opacity:1;
+        background: color-mix(in oklab, var(--surface) 60%, transparent);
+      "
+    >
+      {stats.map((stat, i) => (
+        <div
+          class="p-4 sm:p-8 flex flex-col gap-1"
+          style="border-color: color-mix(in oklab, var(--text) 10%, transparent)"
+        >
+          <p class="text-[0.8125rem] font-medium sm:uppercase sm:tracking-[0.18em]" style="color:var(--accent)">{String(i + 1).padStart(2, "0")} · {stat.label}</p>
+          <p class="font-display text-4xl sm:text-5xl md:text-6xl tracking-[-0.02em] mt-3" style="color:var(--accent)">
+            <span
+              data-count-up={stat.value}
+              data-count-decimals={stat.value.includes(".") ? "1" : "0"}
+            >{stat.value}</span><span class="text-2xl ml-1" style="color:var(--text-soft)">{stat.unit}</span>
+          </p>
+          <p class="text-sm mt-2" style="color:var(--text-soft)">{stat.since}</p>
+        </div>
+      ))}
     </div>
   </Container>
 </section>

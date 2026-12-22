@@ -1,36 +1,29 @@
 ---
 import { getCollection } from "astro:content";
-import SideSection from "./SideSection.astro";
+import Container from "./Container.astro";
+import SectionHeader from "./SectionHeader.astro";
+import Button from "./Button.astro";
 import ProjectCard from "./ProjectCard.astro";
 
 const projects = await getCollection("projects");
 const featured = projects
   .filter((p) => p.data.featured)
   .sort((a, b) => a.data.order - b.data.order);
-const [lead, ...rest] = featured;
 ---
 
-<SideSection title="Selected projects" link={{ href: "/projects/", label: "All projects" }}>
-  {lead && <ProjectCard project={lead} size="feature" />}
+<section class="pt-(--spacing-section)">
+  <Container size="wide">
+    <div class="flex flex-wrap justify-between items-end gap-6 mb-12">
+      <SectionHeader
+        eyebrow="Selected work"
+        title="Featured projects"
+        subtitle="Projects that capture what I build and how I think, from a solo re-engineered coaching marketplace to the site you're reading now."
+      />
+      <Button href="/projects/" variant="ghost" arrow>All projects</Button>
+    </div>
 
-  {rest.length > 0 && (
-    <ul class="mt-12 border-b border-(--rule)">
-      {rest.map((project) => (
-        <li class="border-t border-(--rule)">
-          <a
-            href={`/projects/${project.id}/`}
-            class="group grid gap-1 py-5 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)_auto] sm:gap-6 sm:items-baseline"
-          >
-            <span class="font-display text-xl underline-offset-4 decoration-1 decoration-(--accent) group-hover:underline">
-              {project.data.title}
-            </span>
-            <span class="text-[0.9375rem]" style="color:var(--text-soft)">{project.data.tagline}</span>
-            <span class="text-sm whitespace-nowrap" style="color:var(--text-soft)">
-              {project.data.stack.slice(0, 2).join(", ")}
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  )}
-</SideSection>
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {featured.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </Container>
+</section>

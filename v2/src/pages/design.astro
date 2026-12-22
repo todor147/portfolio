@@ -34,20 +34,19 @@ const accents = [
 ];
 
 const typeScale = [
-  ["Display", "clamp(3rem, 2rem + 4.5vw, 5.5rem)", "display", "Fraunces"],
-  ["H1", "clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem)", "h1", "Fraunces"],
-  ["H2", "clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem)", "h2", "Fraunces"],
-  ["H3", "clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem)", "h3", "Fraunces"],
-  ["Lede", "clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem)", "lede", "Fraunces"],
+  ["Display", "clamp(3.5rem, 8vw, 6rem)", "display", "Fraunces"],
+  ["H1", "clamp(2.5rem, 5vw, 4rem)", "h1", "Fraunces"],
+  ["H2", "clamp(2rem, 3.5vw, 2.75rem)", "h2", "Fraunces"],
+  ["H3", "clamp(1.375rem, 2vw, 1.75rem)", "h3", "Fraunces"],
   ["Body large", "1.125rem", "body-lg", "Inter"],
   ["Body", "1rem", "body", "Inter"],
   ["Small", "0.875rem", "small", "Inter"],
-  ["Eyebrow", "0.875rem, sentence case, soft text", "eyebrow", "Inter"],
+  ["Eyebrow", "0.8125rem · uppercase · tracked", "eyebrow", "Inter"],
 ];
 ---
 
 <BaseLayout title="Design System — Portfolio v2" noindex>
-  <Container size="wide" class="py-(--spacing-section) space-y-24">
+  <Container size="wide" class="pt-(--spacing-page) pb-(--spacing-section) space-y-24">
     <!-- INTRO -->
     <section>
       <SectionHeader
@@ -164,9 +163,6 @@ const typeScale = [
                   Headline three — a card title
                 </p>
               )}
-              {kind === "lede" && (
-                <p class="lede">A larger serif line under a page title, set in Fraunces.</p>
-              )}
               {kind === "body-lg" && (
                 <p class="text-lg leading-relaxed max-w-2xl" style="color:var(--text-soft)">
                   Larger body for introductory paragraphs and lede copy. Inter at 18 / 28 reads cleanly at this size and pairs beautifully with Fraunces above.
@@ -194,16 +190,16 @@ const typeScale = [
       <SectionHeader
         eyebrow="03 · Components"
         title="Buttons"
-        subtitle="Three variants and three sizes, with small square corners. The arrow and magnetic props are accepted but render nothing."
+        subtitle="Pill-shaped, three variants, three sizes. The arrow flag adds an animated chevron that nudges on hover."
       />
 
       <div class="mt-12 space-y-8">
         <div>
           <p class="eyebrow mb-4">Variants</p>
           <div class="flex flex-wrap gap-3">
-            <Button variant="primary">Primary</Button>
-            <Button variant="outline">Outline</Button>
-            <Button variant="ghost">Ghost link</Button>
+            <Button variant="primary" arrow>Primary</Button>
+            <Button variant="outline" arrow>Outline</Button>
+            <Button variant="ghost" arrow>Ghost link</Button>
           </div>
         </div>
 
@@ -212,18 +208,19 @@ const typeScale = [
           <div class="flex flex-wrap items-center gap-3">
             <Button size="sm">Small</Button>
             <Button size="md">Medium</Button>
-            <Button size="lg">Large</Button>
+            <Button size="lg" arrow>Large</Button>
           </div>
         </div>
 
         <div>
           <p class="eyebrow mb-4">As link</p>
           <div class="flex flex-wrap gap-3">
-            <Button href="/">Internal link</Button>
+            <Button href="/" arrow>Internal link</Button>
             <Button
               href="https://astro.build"
               target="_blank"
               variant="outline"
+              arrow
             >
               External
             </Button>
@@ -266,16 +263,16 @@ const typeScale = [
         </Card>
 
         <Card variant="surface" hover>
-          <p class="eyebrow mb-2">Hover border</p>
+          <p class="eyebrow mb-2">Hover lift</p>
           <h3 class="font-display text-2xl mb-2">Hover me</h3>
           <p class="text-sm" style="color:var(--text-soft)">
-            Add the <code>hover</code> prop to darken the border on hover.
+            Add the <code>hover</code> prop for a subtle translate + shadow on hover.
           </p>
         </Card>
 
         <Card href="/" hover>
           <p class="eyebrow mb-2">Linked</p>
-          <h3 class="font-display text-2xl mb-2">Clickable card</h3>
+          <h3 class="font-display text-2xl mb-2">Clickable card →</h3>
           <p class="text-sm" style="color:var(--text-soft)">
             Pass <code>href</code> and the card becomes a clickable link.
           </p>
@@ -288,7 +285,7 @@ const typeScale = [
       <SectionHeader
         eyebrow="05 · Components"
         title="Tags"
-        subtitle="Small labels for categories, tech stacks and statuses. Three variants and two sizes."
+        subtitle="Small pill labels — categories, tech stacks, statuses. Three variants and two sizes."
       />
 
       <div class="mt-12 space-y-6">
@@ -318,7 +315,7 @@ const typeScale = [
       <SectionHeader
         eyebrow="06 · Layout"
         title="Spacing & layout"
-        subtitle="The container is centered with fluid padding. Section spacing uses the --spacing-section token (clamps from 4rem to 8rem)."
+        subtitle="The container is centered with fluid padding. Section spacing uses the --spacing-section token (clamps from 3.5rem to 5.5rem)."
       />
 
       <div class="mt-12 space-y-6">
@@ -334,9 +331,10 @@ const typeScale = [
         <Card variant="outline">
           <p class="eyebrow mb-3">Section header</p>
           <p class="text-sm mb-6" style="color:var(--text-soft)">
-            The same SectionHeader component, in <code>align="center"</code> mode. Eyebrows only render on page titles (level 1).
+            The same SectionHeader component, in <code>align="center"</code> mode:
           </p>
           <SectionHeader
+            eyebrow="Eyebrow"
             title="A centered section title"
             subtitle="With a short subtitle line beneath."
             align="center"

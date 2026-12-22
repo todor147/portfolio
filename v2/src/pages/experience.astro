@@ -10,7 +10,10 @@ import { byMostRecent } from "../lib/dates";
 import { categoryLabels } from "../lib/experience";
 
 const experience = await getCollection("experience");
-const sorted = experience.sort((a, b) => byMostRecent(a.data, b.data));
+const isSoftware = (e: (typeof experience)[number]) => Number(e.data.category === "software");
+const sorted = experience.sort((a, b) => byMostRecent(a.data, b.data) || isSoftware(b) - isSoftware(a));
+// The newest software role is readable without a click.
+const openId = sorted.find((e) => e.data.current && e.data.featured && e.data.category === "software")?.id;
 
 // Group by start year
 const grouped: Record<string, typeof sorted> = {};
@@ -38,7 +41,7 @@ const categories = Object.entries(categoryCounts)
   title="Experience — Todor Aleksandrov"
   description={`${sorted.length} roles across software, hospitality, education and lifeguarding. Highlights by default; filter by category or search by keyword.`}
 >
-  <Container size="wide" class="py-(--spacing-section)">
+  <Container size="wide" class="pt-(--spacing-page) pb-(--spacing-section)">
     <SectionHeader
       eyebrow="Experience"
       title="Every role, by year"
@@ -47,11 +50,11 @@ const categories = Object.entries(categoryCounts)
       rule
     />
 
-    <div class="mt-12">
-      <ExperienceTimeline />
-    </div>
+    <p class="mt-6 text-sm">
+      <a href="#timeline" class="font-medium underline underline-offset-4 decoration-1 hover:decoration-2" style="color: var(--accent)">See it all on one timeline</a>
+    </p>
 
-    <div class="mt-16">
+    <div class="mt-8">
       <ExperienceFilters categories={categories} highlightCount={highlightCount} />
 
       <div class="relative">
@@ -80,12 +83,17 @@ const categories = Object.entries(categoryCounts)
             </h2>
             <div>
               {grouped[year].map((entry) => (
-                <ExperienceItem entry={entry} />
+                <ExperienceItem entry={entry} open={entry.id === openId} />
               ))}
             </div>
           </section>
         ))}
       </div>
     </div>
+
+    <div class="mt-(--spacing-section)">
+      <ExperienceTimeline />
+    </div>
+    <div id="after-timeline" tabindex="-1"></div>
   </Container>
 </BaseLayout>

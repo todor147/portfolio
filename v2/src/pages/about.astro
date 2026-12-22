@@ -91,7 +91,7 @@ const aboutLd = [
   ogType="profile"
   structuredData={aboutLd}
 >
-  <Container size="wide" class="py-(--spacing-section) space-y-16">
+  <Container size="wide" class="pt-(--spacing-page) pb-(--spacing-section) space-y-16">
     <SectionHeader
       eyebrow="About"
       title="A software engineer in a sommelier's apron"
@@ -104,14 +104,14 @@ const aboutLd = [
     <div class="grid gap-4 md:gap-5 md:grid-cols-6 auto-rows-[minmax(0,auto)]">
       <!-- PORTRAIT (large, top-left, spans 4 cols × 2 rows) -->
       <div
-        class="md:col-span-4 md:row-span-2 relative rounded-3xl overflow-hidden min-h-[28rem] md:min-h-0"
+        class="md:col-span-3 md:row-span-2 relative rounded-3xl overflow-hidden min-h-[28rem] md:min-h-0 md:aspect-square"
         style="border:1px solid color-mix(in oklab, var(--text) 10%, transparent)"
       >
         <Picture
           src="about.jpg"
           alt="Todor Aleksandrov"
-          class="absolute inset-0 w-full h-full object-cover"
-          sizes="(min-width: 1280px) 830px, (min-width: 768px) 66vw, 100vw"
+          class="absolute inset-0 w-full h-full object-cover object-[60%_20%]"
+          sizes="(min-width: 1280px) 650px, (min-width: 768px) 50vw, 100vw"
           loading="eager"
           fetchpriority="high"
         />
@@ -127,7 +127,7 @@ const aboutLd = [
           </p>
           <h2
             class="font-display tracking-[-0.02em] mt-2"
-            style="font-size:clamp(2rem, 4vw, 3rem); line-height:1.05;"
+            style="font-size:clamp(2rem, 4vw, 3rem); line-height:1.05; color: var(--color-cream);"
           >
             CS & Sommelier
           </h2>
@@ -138,7 +138,7 @@ const aboutLd = [
       </div>
 
       <!-- LANGUAGES + CITIZENSHIP (top-right, spans 2 cols) -->
-      <Card variant="surface" class="md:col-span-2 flex flex-col gap-3">
+      <Card variant="surface" class="md:col-span-3 flex flex-col gap-3">
         <p class="eyebrow">Languages</p>
         <ul class="space-y-3 mt-1">
           <li class="flex items-baseline justify-between gap-3">
@@ -154,8 +154,7 @@ const aboutLd = [
           class="mt-auto pt-3 border-t flex items-center gap-2 text-xs"
           style="color: var(--text-soft); border-color: color-mix(in oklab, var(--text) 8%, transparent);"
         >
-          <span aria-hidden="true">🇮🇪</span>
-          <span>Irish citizen since summer 2025 · born 🇧🇬</span>
+          <span>Irish citizen since summer 2025 · born in Bulgaria</span>
         </div>
         <p class="text-xs" style="color:var(--text-soft)">
           EFSET 76/100 · TRANSLIT and translation.ie interpreter
@@ -163,7 +162,7 @@ const aboutLd = [
       </Card>
 
       <!-- AT ADARE MANOR (right column, spans 2 cols) -->
-      <Card variant="surface" class="md:col-span-2 flex flex-col gap-2">
+      <Card variant="surface" class="md:col-span-3 flex flex-col gap-2">
         <p class="eyebrow">Adare Manor · 2024–2026</p>
         <h3 class="font-display text-2xl tracking-[-0.01em] mt-1">
           Junior Sommelier
@@ -203,8 +202,7 @@ const aboutLd = [
             programming a real part of how I write production code. Two and a
             half years as Junior Sommelier at Adare Manor —
             now part-time Duty Manager at Aura's Grove Island leisure centre, after a
-            stint at Askeaton Pool &amp; Leisure. Now studying an MSc in AI
-            &amp; Machine Learning at UL.
+            stint at Askeaton Pool &amp; Leisure.
           </p>
         </div>
       </Card>
@@ -313,7 +311,7 @@ const aboutLd = [
     </div>
 
     <!-- SKILLS -->
-    <section class="pt-12">
+    <section class="pt-4">
       <SectionHeader
         eyebrow="Toolbox"
         title="Skills & tech stack"
@@ -334,7 +332,7 @@ const aboutLd = [
     </section>
 
     <!-- EDUCATION JOURNEY -->
-    <section class="pt-12">
+    <section class="pt-4">
       <SectionHeader
         eyebrow="The long walk"
         title="Education, end to end"
@@ -434,7 +432,7 @@ const aboutLd = [
     </section>
 
     <!-- THREE TRADES -->
-    <section class="pt-12">
+    <section class="pt-4">
       <SectionHeader
         eyebrow="Three trades"
         title="Wine. Water. Language."
@@ -479,7 +477,7 @@ const aboutLd = [
     </section>
 
     <!-- VALUES / WORKING STYLE -->
-    <section class="pt-12">
+    <section class="pt-4">
       <SectionHeader
         eyebrow="Working style"
         title="What I'm trying to be good at"

@@ -4,20 +4,51 @@ import Button from "./Button.astro";
 import { MAILTO, SITE } from "../lib/site";
 ---
 
-<section class="pt-(--spacing-section)">
+<section class="pt-(--spacing-section) pb-(--spacing-section)">
   <Container size="wide">
-    <div class="grid gap-6 border-t border-(--rule) pt-10 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">
-      <div aria-hidden="true" class="hidden lg:block"></div>
-      <div>
-        <h2 class="font-display text-(length:--text-h1) leading-[1.04] max-w-[22ch]">
+    <div
+      class="relative overflow-hidden rounded-[2rem] p-10 md:p-16 lg:p-20"
+      style="background: linear-gradient(135deg, var(--color-burgundy-900), var(--color-burgundy-600)); color: var(--color-cream);"
+    >
+      <!-- decorative grain -->
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 opacity-[0.04] pointer-events-none mix-blend-overlay"
+        style="background-image: radial-gradient(currentColor 1px, transparent 1px); background-size: 3px 3px;"
+      >
+      </div>
+
+      <div class="relative max-w-3xl">
+        <p
+          class="text-[0.8125rem] font-medium tracking-[0.18em] uppercase"
+          style="color: var(--color-burgundy-200)"
+        >
+          Let's build something
+        </p>
+        <h2
+          class="font-display tracking-[-0.02em] mt-3"
+          style="font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.05; color: var(--color-cream);"
+        >
           Have a project in mind, or just want to talk wine?
         </h2>
-        <p class="mt-6 text-lg max-w-[60ch]" style="color: var(--text-soft)">
+        <p class="mt-6 text-lg md:text-xl max-w-2xl" style="color: color-mix(in oklab, var(--color-cream) 85%, transparent);">
           BSc Computer Science graduate (UL, 2026), now studying MSc AI &amp; Machine Learning at UL and working as a Junior Software Engineer at VMotion IT Solutions.
         </p>
-        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Button href="/contact/">Send a message</Button>
-          <Button href={MAILTO} variant="ghost">{SITE.email}</Button>
+
+        <div class="mt-10 flex flex-wrap gap-3">
+          <a
+            href="/contact/"
+            class="group inline-flex items-center gap-2 rounded-full bg-cream text-burgundy-900 px-7 py-3.5 font-medium transition-transform duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+          >
+            Send a message
+            <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+          </a>
+          <a
+            href={MAILTO}
+            class="inline-flex items-center gap-2 rounded-full border border-cream/60 px-7 py-3.5 font-medium hover:bg-cream/10 transition-colors"
+          >
+            {SITE.email}
+          </a>
         </div>
       </div>
     </div>

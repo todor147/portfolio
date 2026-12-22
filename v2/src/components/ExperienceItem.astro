@@ -7,9 +7,10 @@ import type { CollectionEntry } from "astro:content";
 
 interface Props {
   entry: CollectionEntry<"experience">;
+  open?: boolean;
 }
 
-const { entry } = Astro.props;
+const { entry, open } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
 
@@ -30,6 +31,7 @@ const searchHaystack = [
 
 <details
   id={entry.id}
+  open={open}
   class="experience-item group/exp relative pl-8 sm:pl-10 py-4 border-b transition-all"
   style="border-color: color-mix(in oklab, var(--text) 8%, transparent)"
   data-category={data.category}
@@ -43,36 +45,38 @@ const searchHaystack = [
     aria-hidden="true"
   ></span>
 
-  <summary class="list-none cursor-pointer flex items-baseline justify-between gap-4 flex-wrap">
-    <div class="min-w-0 flex-1">
-      <div class="flex items-baseline gap-3 flex-wrap">
-        <h3 class="font-display text-xl sm:text-2xl tracking-[-0.01em]">
-          {data.title}
-        </h3>
-        {data.current && (
-          <Tag variant="soft">Current</Tag>
-        )}
-        {data.featured && !data.current && (
-          <Tag variant="accent">Featured</Tag>
-        )}
+  <summary class="list-none cursor-pointer flex items-start gap-3 sm:gap-4">
+    <div class="min-w-0 flex-1 flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+      <div class="min-w-0">
+        <div class="flex items-baseline gap-3 flex-wrap">
+          <h3 class="font-display text-xl sm:text-2xl tracking-[-0.01em]">
+            {data.title}
+          </h3>
+          {data.current && (
+            <Tag variant="soft">Current</Tag>
+          )}
+          {data.featured && !data.current && (
+            <Tag variant="accent">Featured</Tag>
+          )}
+        </div>
+        <p class="text-sm mt-1" style="color:var(--text-soft)">
+          {data.employer}{data.location ? <span> · {data.location}</span> : ""}
+        </p>
       </div>
-      <p class="text-sm mt-1" style="color:var(--text-soft)">
-        {data.employer}{data.location ? <span> · {data.location}</span> : ""}
-      </p>
-    </div>
-    <div class="text-right whitespace-nowrap flex flex-col items-end gap-1 shrink-0">
-      <span class="font-mono text-xs tabular-nums" style="color:var(--text)">
-        {formatRange(data.start, data.end, data.current)}
-      </span>
-      <span class="text-xs" style="color:var(--text-soft)">
-        {formatDuration(months)} · {categoryLabels[data.category] ?? data.category}
-      </span>
+      <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 sm:flex-col sm:items-end sm:text-right sm:whitespace-nowrap shrink-0">
+        <span class="font-mono text-xs tabular-nums" style="color:var(--text)">
+          {formatRange(data.start, data.end, data.current)}
+        </span>
+        <span class="text-xs" style="color:var(--text-soft)">
+          {formatDuration(months)} · {categoryLabels[data.category] ?? data.category}
+        </span>
+      </div>
     </div>
     <span
-      class="exp-chevron text-xs px-2 py-1 rounded-full border transition-transform group-open/exp:rotate-180 sm:hidden"
+      class="exp-chevron mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center text-xs rounded-full border transition-transform group-open/exp:rotate-180"
       style="border-color: color-mix(in oklab, var(--text) 15%, transparent); color: var(--text-soft);"
       aria-hidden="true"
-    >▾</span>
+    ><svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg></span>
   </summary>
 
   <div class="mt-4 sm:ml-1 pl-0 sm:pl-0 text-sm leading-relaxed max-w-3xl space-y-3" style="color:var(--text-soft)">

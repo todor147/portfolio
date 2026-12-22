@@ -14,7 +14,7 @@ const tailored = cvVariants.filter((v) => v.id !== "general");
   title="CV — Todor Aleksandrov"
   description="Curriculum vitae — read it online or download the PDF. Tailored views for software, wine & hospitality, and customer service."
 >
-  <Container size="wide" class="py-(--spacing-section)">
+  <Container size="wide" class="pt-(--spacing-page) pb-(--spacing-section)">
     <SectionHeader
       eyebrow="Curriculum Vitae"
       title="Pick your view"
@@ -23,14 +23,6 @@ const tailored = cvVariants.filter((v) => v.id !== "general");
       compact
       rule
     />
-
-    <div class="mt-5">
-      <Button
-        href={GENERAL_PDF}
-        download
-        ariaLabel="Download Todor Aleksandrov's general CV (PDF)"
-      >Download PDF ↓</Button>
-    </div>
 
     <!-- General CV — featured -->
     <Card variant="surface" padding="lg" class="mt-8">
@@ -84,9 +76,5 @@ const tailored = cvVariants.filter((v) => v.id !== "general");
         >{v.label} ↓</a>
       ))}
     </nav>
-
-    <p class="mt-6 text-sm" style="color: var(--text-soft)">
-      Each view has a downloadable PDF, generated from the same content as this site.
-    </p>
   </Container>
 </BaseLayout>

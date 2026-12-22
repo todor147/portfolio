@@ -22,6 +22,7 @@ Bulgarian Handbook takes a learner from reading Cyrillic letter by letter throug
 ## Key features
 
 - **Course path** — 17 modules and 165 lessons, from the alphabet to C2, including dialogues.
+- **Bulgaria through time** — 14 short history chapters, from the Thracians to the euro, each with a story, simple Bulgarian sentences and practice.
 - **Alphabet trainer** — all 30 letters with sounds and example words, plus a letter quiz.
 - **Practice** — quizzes, flashcards and a sentence builder.
 - **Spaced-repetition review** — words come back just before you would forget them.

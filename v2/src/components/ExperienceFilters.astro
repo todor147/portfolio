@@ -10,12 +10,12 @@ const total = categories.reduce((sum, c) => sum + c.count, 0);
 
 <div
   id="exp-filters"
-  class="sticky top-[4.25rem] z-30 -mx-5 sm:-mx-8 lg:-mx-10 px-5 sm:px-8 lg:px-10 py-4 mb-10 backdrop-blur-md border-y"
+  class="lg:sticky lg:top-[4.25rem] z-30 -mx-5 sm:-mx-8 lg:-mx-10 px-5 sm:px-8 lg:px-10 py-4 mb-10 backdrop-blur-md border-y"
   style="background: color-mix(in oklab, var(--bg) 88%, transparent); border-color: color-mix(in oklab, var(--text) 8%, transparent);"
 >
-  <div class="flex flex-col gap-4 lg:flex-row lg:items-center">
+  <div class="flex min-w-0 flex-col gap-4 lg:flex-row lg:items-center">
     <!-- Search -->
-    <div class="relative lg:max-w-xs lg:flex-1">
+    <div class="relative lg:max-w-[17rem] lg:flex-1">
       <label for="exp-search" class="sr-only">Search experience</label>
       <span
         aria-hidden="true"
@@ -25,7 +25,7 @@ const total = categories.reduce((sum, c) => sum + c.count, 0);
       <input
         type="search"
         id="exp-search"
-        placeholder="Search roles, employers, keywords..."
+        placeholder="Search roles or employers"
         autocomplete="off"
         class="w-full pl-10 pr-3 py-2.5 text-sm rounded-full border bg-transparent transition-colors"
         style="border-color: var(--field-border, color-mix(in oklab, var(--text) 45%, transparent)); color: var(--text);"
@@ -33,10 +33,10 @@ const total = categories.reduce((sum, c) => sum + c.count, 0);
     </div>
 
     <!-- Category filters -->
-    <div class="flex flex-wrap items-center gap-2 lg:flex-1 lg:justify-end" role="group" aria-label="Filter by category">
+    <div class="flex items-center gap-2 lg:gap-1.5 -mx-5 px-5 py-1.5 overflow-x-auto sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0 lg:py-0 lg:flex-1 lg:flex-wrap lg:justify-end lg:overflow-visible" role="group" aria-label="Filter by category">
       <button
         type="button"
-        class="exp-cat-btn inline-flex items-center min-h-10 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide uppercase border transition-all"
+        class="exp-cat-btn shrink-0 inline-flex items-center min-h-10 px-3.5 lg:px-3 py-1.5 rounded-full text-xs font-medium tracking-wide uppercase border transition-all"
         data-category="highlights"
         aria-pressed="false"
         style="border-color: var(--field-border, color-mix(in oklab, var(--text) 45%, transparent)); color: var(--text-soft);"
@@ -46,7 +46,7 @@ const total = categories.reduce((sum, c) => sum + c.count, 0);
       <button
         type="button"
         aria-pressed="true"
-        class="exp-cat-btn active inline-flex items-center min-h-10 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide uppercase border transition-all"
+        class="exp-cat-btn active shrink-0 inline-flex items-center min-h-10 px-3.5 lg:px-3 py-1.5 rounded-full text-xs font-medium tracking-wide uppercase border transition-all"
         data-category="all"
         style="border-color: var(--accent); background: var(--accent); color: var(--on-accent, #FAF6F0);"
       >
@@ -55,7 +55,7 @@ const total = categories.reduce((sum, c) => sum + c.count, 0);
       {categories.map((cat) => (
         <button
           type="button"
-          class="exp-cat-btn inline-flex items-center min-h-10 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide uppercase border transition-all"
+          class="exp-cat-btn shrink-0 inline-flex items-center min-h-10 px-3.5 lg:px-3 py-1.5 rounded-full text-xs font-medium tracking-wide uppercase border transition-all"
           data-category={cat.id}
           aria-pressed="false"
           style="border-color: var(--field-border, color-mix(in oklab, var(--text) 45%, transparent)); color: var(--text-soft);"
@@ -179,7 +179,8 @@ const total = categories.reduce((sum, c) => sum + c.count, 0);
 
   /** Keep a jumped-to entry clear of the sticky site header and the sticky filter bar. */
   function updateScrollMargin() {
-    const need = (siteHeader?.offsetHeight ?? 0) + (filterBar?.offsetHeight ?? 0) + 16;
+    const barStuck = !!filterBar && getComputedStyle(filterBar).position === "sticky";
+    const need = (siteHeader?.offsetHeight ?? 0) + (barStuck ? filterBar!.offsetHeight : 0) + 16;
     const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
     document.documentElement.style.setProperty("--exp-scroll-margin", `${Math.max(0, need - padding)}px`);
   }

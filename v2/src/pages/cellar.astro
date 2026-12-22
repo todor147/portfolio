@@ -63,7 +63,7 @@ const styleColors     = Object.fromEntries(
         radial-gradient(50% 40% at 10% 80%, color-mix(in oklab, var(--color-burgundy-300) 6%, transparent), transparent 70%);"
     ></div>
 
-    <Container size="wide" class="pt-(--spacing-section) pb-16">
+    <Container size="wide" class="pt-(--spacing-page) pb-10">
       <p class="eyebrow">The cellar</p>
       <h1
         class="font-display tracking-[-0.03em] mt-4"
@@ -114,13 +114,13 @@ const styleColors     = Object.fromEntries(
   <!-- CONTROLS -->
   <div
     id="cellar-controls"
-    class="sticky z-30 border-b py-4 backdrop-blur-md"
+    class="lg:sticky z-30 border-b py-4 backdrop-blur-md"
     style="top: var(--header-h, 65px); background: color-mix(in oklab, var(--bg) 85%, transparent); border-color: color-mix(in oklab, var(--text) 8%, transparent);"
   >
     <Container size="wide">
       <!-- Search + sort row -->
       <div class="flex gap-3 items-center">
-        <div class="relative flex-1">
+        <div class="relative min-w-0 flex-1">
           <svg
             class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none"
             style="color: var(--text-soft)"
@@ -133,14 +133,14 @@ const styleColors     = Object.fromEntries(
           <input
             id="cellar-search"
             type="search"
-            placeholder="Search name, producer, grape, region…"
+            placeholder="Search bottles"
             class="w-full pl-9 pr-4 py-2 rounded-xl text-sm border outline-none transition-colors"
             style="background: color-mix(in oklab, var(--surface) 80%, transparent); border-color: var(--field-border, color-mix(in oklab, var(--text) 45%, transparent)); color: var(--text);"
           />
         </div>
         <select
           id="cellar-sort"
-          class="text-sm rounded-xl px-3 py-2 border outline-none cursor-pointer"
+          class="max-w-[9.5rem] sm:max-w-none text-sm rounded-xl px-3 py-2 border outline-none cursor-pointer"
           style="background: color-mix(in oklab, var(--surface) 80%, transparent); border-color: var(--field-border, color-mix(in oklab, var(--text) 45%, transparent)); color: var(--text);"
           aria-label="Sort bottles"
         >
@@ -153,12 +153,12 @@ const styleColors     = Object.fromEntries(
       </div>
 
       <!-- Style + location filter row -->
-      <div class="mt-3 flex flex-wrap gap-2 items-center">
+      <div class="mt-3 flex min-w-0 flex-wrap gap-2 items-center">
         <!-- Style filters -->
-        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter by style">
+        <div class="flex gap-1.5 max-w-full overflow-x-auto py-1.5 lg:flex-wrap lg:overflow-visible lg:py-0" role="group" aria-label="Filter by style">
           <button
             type="button"
-            class="cellar-style-btn min-h-10 px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors"
+            class="cellar-style-btn shrink-0 min-h-10 px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors"
             data-style=""
             aria-pressed="true"
             style="border-color: var(--field-border, color-mix(in oklab, var(--text) 45%, transparent)); color: var(--text);"
@@ -168,7 +168,7 @@ const styleColors     = Object.fromEntries(
           {styleEntries.map(([key, cfg]) => (
             <button
               type="button"
-              class="cellar-style-btn inline-flex items-center gap-1.5 min-h-10 px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors"
+              class="cellar-style-btn shrink-0 inline-flex items-center gap-1.5 min-h-10 px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors"
               data-style={key}
               aria-pressed="false"
               style={`border-color: color-mix(in oklab, ${styleColors[key]} 45%, transparent); color: ${styleColors[key]};`}
@@ -182,10 +182,10 @@ const styleColors     = Object.fromEntries(
         <span class="hidden sm:block w-px h-4 mx-1" style="background: color-mix(in oklab, var(--text) 15%, transparent);"></span>
 
         <!-- Location filters -->
-        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter by location">
+        <div class="flex gap-1.5 max-w-full overflow-x-auto py-1.5 lg:flex-wrap lg:overflow-visible lg:py-0" role="group" aria-label="Filter by location">
           <button
             type="button"
-            class="cellar-loc-btn min-h-10 px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors"
+            class="cellar-loc-btn shrink-0 min-h-10 px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors"
             data-location=""
             aria-pressed="true"
             style="border-color: var(--field-border, color-mix(in oklab, var(--text) 45%, transparent)); color: var(--text);"
@@ -195,7 +195,7 @@ const styleColors     = Object.fromEntries(
           {locationEntries.map(([key, label]) => (
             <button
               type="button"
-              class="cellar-loc-btn min-h-10 px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors"
+              class="cellar-loc-btn shrink-0 min-h-10 px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors"
               data-location={key}
               aria-pressed="false"
               style="border-color: var(--field-border, color-mix(in oklab, var(--text) 45%, transparent)); color: var(--text-soft);"
@@ -219,7 +219,7 @@ const styleColors     = Object.fromEntries(
   </div>
 
   <!-- GRID -->
-  <Container size="wide" class="py-(--spacing-section)">
+  <Container size="wide" class="pt-8 pb-(--spacing-section)">
     <h2 class="sr-only">Bottles</h2>
     <div id="cellar-grid" class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {bottlesWithMeta.map((bottle) => (

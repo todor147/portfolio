@@ -15,13 +15,25 @@ const ACCESS_KEY = "df998354-20cb-4e32-a6fa-22af30c21f3e";
 
 const formAction = "https://api.web3forms.com/submit";
 const directEmail = SITE.email;
+
+const direct = [
+  { label: "Email", value: SITE.email, href: MAILTO },
+  { label: SITE.linkedin.label, value: SITE.linkedin.handle, href: SITE.linkedin.url, external: true },
+  { label: SITE.github.label, value: SITE.github.handle, href: SITE.github.url, external: true },
+  { label: "CV", value: "View or download", href: "/cv/" },
+];
+const status = [
+  { dot: "#22c55e", text: "Junior Software Engineer at VMotion IT Solutions, open to hearing about new opportunities" },
+  { dot: "#22c55e", text: "Available for interpretation work" },
+  { dot: "var(--accent)", text: `Currently in ${SITE.location}` },
+];
 ---
 
 <BaseLayout
   title="Contact — Todor Aleksandrov"
   description="Get in touch — for engineering work, collaborations, interpretation, or just to talk wine."
 >
-  <Container size="wide" class="py-(--spacing-section)">
+  <Container size="wide" class="pt-(--spacing-page) pb-(--spacing-section)">
     <SectionHeader
       eyebrow="Get in touch"
       title="Send a message"
@@ -34,7 +46,6 @@ const directEmail = SITE.email;
     <div class="mt-8 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
       <!-- FORM -->
       <Card variant="surface" padding="lg">
-        <p class="eyebrow mb-2">Message</p>
         <h2 class="font-display text-2xl tracking-[-0.01em] mb-2">
           Drop a note.
         </h2>
@@ -128,85 +139,33 @@ const directEmail = SITE.email;
       <!-- DIRECT CONTACT INFO -->
       <aside class="space-y-5">
         <Card variant="outline" padding="lg">
-          <p class="eyebrow mb-3">Direct lines</p>
-          <ul class="space-y-3">
-            <li class="flex items-baseline justify-between gap-3">
-              <span class="text-sm" style="color:var(--text-soft)">Email</span>
-              <a
-                href={MAILTO}
-                class="text-sm font-medium hover:text-(--accent) transition-colors"
-              >{SITE.email}</a>
-            </li>
+          <h2 class="font-display text-xl tracking-[-0.01em] mb-3">Other ways to reach me</h2>
+          <ul>
+            {direct.map((d) => (
+              <li class="border-b last:border-0" style="border-color: color-mix(in oklab, var(--text) 8%, transparent)">
+                <a
+                  href={d.href}
+                  target={d.external ? "_blank" : undefined}
+                  rel={d.external ? "noopener noreferrer" : undefined}
+                  class="flex flex-wrap items-baseline justify-between gap-x-3 py-3 hover:text-(--accent) transition-colors"
+                >
+                  <span class="text-sm" style="color: var(--text-soft)">{d.label}</span>
+                  <span class="text-sm font-medium break-all">{d.value} <span aria-hidden="true">{d.external ? "↗" : "→"}</span></span>
+                </a>
+              </li>
+            ))}
           </ul>
         </Card>
-
-        <Card variant="outline" padding="lg">
-          <p class="eyebrow mb-3">Find me</p>
-          <ul class="space-y-3">
-            <li>
-              <a
-                href={SITE.linkedin.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="flex items-baseline justify-between gap-3 group/link"
-              >
-                <span class="text-sm font-medium group-hover/link:text-(--accent) transition-colors">{SITE.linkedin.label}</span>
-                <span aria-hidden="true" style="color:var(--text-soft)" class="text-xs">↗</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href={SITE.github.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="flex items-baseline justify-between gap-3 group/link"
-              >
-                <span class="text-sm font-medium group-hover/link:text-(--accent) transition-colors">{SITE.github.label}</span>
-                <span aria-hidden="true" style="color:var(--text-soft)" class="text-xs">↗</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href="/cv/"
-                class="flex items-baseline justify-between gap-3 group/link"
-              >
-                <span class="text-sm font-medium group-hover/link:text-(--accent) transition-colors">CV — view or download</span>
-                <span aria-hidden="true" style="color:var(--text-soft)" class="text-xs">→</span>
-              </a>
-            </li>
+        <Card variant="subtle" padding="lg">
+          <h2 class="font-display text-xl tracking-[-0.01em] mb-3">Status</h2>
+          <ul class="space-y-2.5">
+            {status.map((s) => (
+              <li class="flex items-start gap-2.5 text-sm leading-relaxed">
+                <span class="mt-[0.45rem] inline-block h-2 w-2 shrink-0 rounded-full" style={`background:${s.dot}`} aria-hidden="true"></span>
+                {s.text}
+              </li>
+            ))}
           </ul>
-        </Card>
-
-        <Card variant="subtle" padding="lg">
-          <p class="eyebrow mb-3">Status</p>
-          <p class="flex items-center gap-2 text-sm">
-            <span
-              class="inline-block w-2 h-2 rounded-full"
-              style="background:#22c55e"
-              aria-hidden="true"></span>
-            Junior Software Engineer at VMotion IT Solutions — open to hearing about new opportunities
-          </p>
-          <p class="flex items-center gap-2 text-sm mt-2">
-            <span
-              class="inline-block w-2 h-2 rounded-full"
-              style="background:#22c55e"
-              aria-hidden="true"></span>
-            Available for interpretation work
-          </p>
-          <p class="flex items-center gap-2 text-sm mt-2">
-            <span
-              class="inline-block w-2 h-2 rounded-full"
-              style="background:var(--accent)"
-              aria-hidden="true"></span>
-            Currently in Limerick, Ireland
-          </p>
-        </Card>
-
-        <Card variant="subtle" padding="lg">
-          <p class="eyebrow mb-2">Response time</p>
-          <p class="text-sm leading-relaxed" style="color:var(--text-soft)">
-            I reply within a day or two — sometimes faster if I'm not on shift.
-          </p>
         </Card>
       </aside>
     </div>

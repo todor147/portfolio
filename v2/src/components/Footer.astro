@@ -11,15 +11,15 @@ const socials = [
 ---
 
 <footer
-  class="mt-(--spacing-section) border-t border-[color-mix(in_oklab,var(--text)_8%,transparent)]"
+  class="border-t border-[color-mix(in_oklab,var(--text)_8%,transparent)]"
 >
-  <Container size="wide" class="py-12 grid gap-10 sm:grid-cols-3 lg:grid-cols-5 items-start">
-    <div>
+  <Container size="wide" class="py-12 grid gap-10 grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 items-start">
+    <div class="col-span-2 sm:col-span-4 lg:col-span-1">
       <p class="font-display text-2xl tracking-[-0.01em]">
         {SITE.name}
       </p>
       <p class="mt-2 text-sm" style="color: var(--text-soft)">
-        {SITE.location}. Junior Software Engineer at VMotion IT Solutions.
+        {SITE.location} · Junior Software Engineer at VMotion IT Solutions.
       </p>
     </div>
 
@@ -61,7 +61,7 @@ const socials = [
               rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
               class="hover:text-(--accent) transition-colors inline-block py-1"
             >
-              {s.label}
+              {s.label} →
             </a>
           </li>
         ))}
@@ -70,7 +70,7 @@ const socials = [
             href="/cv/"
             class="hover:text-(--accent) transition-colors inline-block py-1"
           >
-            Curriculum Vitae
+            Curriculum Vitae →
           </a>
         </li>
       </ul>

@@ -8,50 +8,24 @@ import ProjectCard from "../../components/ProjectCard.astro";
 const projects = await getCollection("projects");
 const sorted = projects.sort((a, b) => a.data.order - b.data.order);
 
-// Collect unique tags + counts
-const tagCounts = new Map<string, number>();
-for (const project of sorted) {
-  for (const tag of project.data.tags) {
-    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
-  }
-}
-
-const tagLabels: Record<string, string> = {
-  astro: "Astro",
-  tailwind: "Tailwind",
-  typescript: "TypeScript",
-  javascript: "JavaScript",
-  php: "PHP",
-  mysql: "MySQL",
-  bootstrap: "Bootstrap",
-  html: "HTML",
-  css: "CSS",
-  python: "Python",
-  flask: "Flask",
-  sqlite: "SQLite",
-  testing: "Testing",
-  security: "Security",
-  kotlin: "Kotlin",
-  android: "Android",
-  "jetpack-compose": "Jetpack Compose",
-  maps: "Maps",
-  ev: "EV",
-  routing: "Routing",
-  pwa: "PWA",
-  accessibility: "Accessibility",
-  docker: "Docker",
-};
-
-const allTags = [...tagCounts.entries()]
-  .sort((a, b) => b[1] - a[1])
-  .map(([id, count]) => ({ id, label: tagLabels[id] ?? id, count }));
+// A few broad areas instead of one chip per technology.
+const areas = [
+  { id: "front-end", label: "Front end", tags: ["html", "css", "javascript", "typescript", "astro"] },
+  { id: "back-end", label: "Back end", tags: ["php", "python", "flask", "mysql", "sqlite"] },
+  { id: "mobile", label: "Mobile", tags: ["android", "kotlin"] },
+  { id: "accessibility", label: "Accessibility", tags: ["accessibility"] },
+];
+const areasOf = (tags: string[]) => areas.filter((a) => a.tags.some((t) => tags.includes(t))).map((a) => a.id);
+const chips = areas
+  .map((a) => ({ ...a, count: sorted.filter((p) => areasOf(p.data.tags).includes(a.id)).length }))
+  .filter((a) => a.count > 0);
 ---
 
 <BaseLayout
   title="Projects — Todor Aleksandrov"
-  description="Things I've built: a Flask price checker, an Android EV route planner, a PHP/MySQL marketplace, a Bulgarian course and more. Filter by stack."
+  description="Things I've built: a Flask price checker, an Android EV route planner, a PHP/MySQL marketplace, a Bulgarian course and more. Filter by area."
 >
-  <Container size="wide" class="py-(--spacing-section)">
+  <Container size="wide" class="pt-(--spacing-page) pb-(--spacing-section)">
     <SectionHeader
       eyebrow="Work"
       title="Projects"
@@ -66,21 +40,21 @@ const allTags = [...tagCounts.entries()]
     <div
       class="mt-12 mb-10 flex flex-wrap items-center gap-2"
       role="group"
-      aria-label="Filter by tag"
+      aria-label="Filter by area"
     >
       <button
         type="button"
         aria-pressed="true"
-        class="proj-tag-btn active inline-flex items-center min-h-10 px-3.5 py-1.5 rounded-md text-xs font-medium border transition-colors"
+        class="proj-tag-btn active inline-flex items-center min-h-10 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide uppercase border transition-all"
         data-tag="all"
         style="border-color: var(--accent); background: var(--accent); color: var(--on-accent, #FAF6F0);"
       >
         All <span class="font-mono ml-1">{sorted.length}</span>
       </button>
-      {allTags.map((tag) => (
+      {chips.map((tag) => (
         <button
           type="button"
-          class="proj-tag-btn inline-flex items-center min-h-10 px-3.5 py-1.5 rounded-md text-xs font-medium border transition-colors"
+          class="proj-tag-btn inline-flex items-center min-h-10 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide uppercase border transition-all"
           data-tag={tag.id}
           aria-pressed="false"
           style="border-color: var(--field-border, color-mix(in oklab, var(--text) 45%, transparent)); color: var(--text-soft);"
@@ -98,7 +72,7 @@ const allTags = [...tagCounts.entries()]
       {sorted.map((project) => (
         <div
           class="proj-cell"
-          data-tags={project.data.tags.join(",")}
+          data-tags={areasOf(project.data.tags).join(",")}
         >
           <ProjectCard project={project} />
         </div>
@@ -112,7 +86,7 @@ const allTags = [...tagCounts.entries()]
       class="mt-10 text-sm text-center"
       style="color:var(--text-soft)"
     >
-      No projects match this tag. Try another?
+      No projects match this filter. Try another?
     </p>
   </Container>
 </BaseLayout>
